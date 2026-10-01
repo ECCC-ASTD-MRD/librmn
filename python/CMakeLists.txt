@@ -21,3 +21,4 @@ if (TARGET rmn-shared)
 endif()
 
 install(DIRECTORY rmn DESTINATION lib/python FILES_MATCHING PATTERN *.py)
+install(DIRECTORY rpnpy DESTINATION lib/python FILES_MATCHING PATTERN *.py)
