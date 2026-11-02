@@ -3050,16 +3050,30 @@ int c_fstlirx(
         return ERR_NO_FNOM;
     }
 
+    // The starting handle is only valid for the file it came from. When continuing from a specific record (handle > 0)
+    // in a chain of linked files, we must start the search at the file that actually owns the handle so its backend
+    // accepts it.
+    if (handle > 0) {
+        const int owner = find_chain_file_from_handle(handle, index_fnom);
+        if (owner < 0) {
+            Lib_Log(APP_LIBFST, APP_ERROR, "%s: handle=%d does not belong to any file in the chain starting at iun=%d\n",
+                    __func__, handle, iun);
+            return ERR_BAD_HNDL;
+        }
+        index_fnom = owner;
+    }
+
     int status = -1;
+    int cur_handle = handle;
     while (index_fnom >= 0) {
         Lib_Log(APP_LIBFST, APP_DEBUG, "%s: Looking at file %d (iun %d), type %s, next %d\n",
                 __func__, index_fnom, FGFDT[index_fnom].iun, FGFDT[index_fnom].attr.rsf ? "RSF" : "XDF", fst98_open_files[index_fnom].next_file);
 
         if (FGFDT[index_fnom].attr.rsf == 1) {
-            status = c_fstlirx_rsf(field, handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
+            status = c_fstlirx_rsf(field, cur_handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
         }
         else if (FGFDT[index_fnom].attr.rsf == 0) {
-            status = c_fstlirx_xdf(field, handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
+            status = c_fstlirx_xdf(field, cur_handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
         }
 
         if (status > 0) return status; // Found it!
@@ -3067,7 +3081,8 @@ int c_fstlirx(
         // Stop if error, but we continue looking if it's just because we didn't find a match
         if (status < 0 && status != ERR_NOT_FOUND) return status;
 
-        index_fnom = fst98_open_files[index_fnom].next_file;
+        cur_handle = -2; // Start from the beginning of the next file in the chain
+        index_fnom = fst98_open_files[index_fnom].next_file; // Go to next file in linked list
     }
 
     if (ip1s_flag || ip2s_flag || ip3s_flag) init_ip_vals();
