@@ -34,7 +34,7 @@ integer function mrfvoi( iun )
     external :: rah2char
     integer, external :: xdfsta,  xdfprm, qdfind, xdfloc, xdfopn, xdfcls, qqqfnom
 
-    character(*), parameter :: page_header_fmt = "('1  MRFVOI  UNITE  ', I3, '  NOM ', A, T86, '  PAGE ', I3)"
+    character(*), parameter :: page_header_fmt = "('1  MRFVOI  UNITE  ', I6, '  NOM ', A, T86, '  PAGE ', I3)"
     character(*), parameter :: stat_fmt = "(A38, I10)"
 
     integer :: temps, long, stat(12), &
