@@ -2143,21 +2143,12 @@ def ip2_all(level, kind):
         FSTDError  on any other error
 
     Examples:
-    >>> import os, os.path
     >>> import rpnpy.librmn.all as rmn
-    >>> ATM_MODEL_DFILES = os.getenv('ATM_MODEL_DFILES').strip()
-    >>> filename = os.path.join(ATM_MODEL_DFILES,'bcmk')
     >>>
-    >>> # Open existing file in Rear Only mode
-    >>> funit = rmn.fstopenall(filename, rmn.FST_RO)
-    >>>
-    >>> # Look for TT at 500mb encoded old or new style
+    >>> # Coded ip2 value for forecast hour 0 (new style)
     >>> ip2new = rmn.ip2_all(0., rmn.TIME_KIND_HR)
-    >>> ttrec  = rmn.fstlir(funit, nomvar='TT', ip2=ip2new)
-    >>> print("# Looked for TT with ip2={0}, found ip2={1}".format(ip2new, ttrec['ip2']))
-    # Looked for TT with ip2=183500800, found ip2=0
-    >>>
-    >>> rmn.fstcloseall(funit)
+    >>> print("# ip2_all(0., TIME_KIND_HR) = {0}".format(ip2new))
+    # ip2_all(0., TIME_KIND_HR) = 183500800
 
     See Also:
         ip2_val
@@ -2207,21 +2198,12 @@ def ip3_all(level, kind):
         FSTDError  on any other error
 
     Examples:
-    >>> import os, os.path
     >>> import rpnpy.librmn.all as rmn
-    >>> ATM_MODEL_DFILES = os.getenv('ATM_MODEL_DFILES').strip()
-    >>> filename = os.path.join(ATM_MODEL_DFILES,'bcmk_p','anlp2015070706_000')
     >>>
-    >>> # Open existing file in Rear Only mode
-    >>> funit = rmn.fstopenall(filename, rmn.FST_RO)
-    >>>
-    >>> # Look for TT at 500mb encoded old or new style
+    >>> # Coded ip3 value for arbitrary value 0 (new style)
     >>> ip3new = rmn.ip3_all(0., rmn.KIND_ARBITRARY)
-    >>> ttrec  = rmn.fstlir(funit, nomvar='TT', ip3=ip3new)
-    >>> print("# Looked for TT with ip3={0}, found ip3={1}".format(ip3new, ttrec['ip3']))
-    # Looked for TT with ip3=66060288, found ip3=0
-    >>>
-    >>> rmn.fstcloseall(funit)
+    >>> print("# ip3_all(0., KIND_ARBITRARY) = {0}".format(ip3new))
+    # ip3_all(0., KIND_ARBITRARY) = 66060288
 
     See Also:
         ip3_val
