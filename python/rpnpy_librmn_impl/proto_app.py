@@ -65,6 +65,11 @@ import ctypes as _ct
 import numpy  as _np
 import numpy.ctypeslib as _npc
 
+# NOTE: This cause problems when running doctests in original rpnpy before split
+# and I think it's because we 'run' this file and you can't run a file that
+# has relative imports.  The solution is to not include this file in doctests
+# The relative import is fine for a module that is part of a package, it just
+# makes this file un-runnable as a standalone executable.
 from . import librmn
 
 # int   App_LogLevelNo(TApp_LogLevel Val);

@@ -2761,9 +2761,26 @@ librmn.DecodeMissingValue.argtypes = (_npc.ndpointer(dtype=_np.float32),
 # librmn.DecodeMissingValue.restype  = _ct.c_int
 c_DecodeMissingValue = librmn.DecodeMissingValue
 
-fst24_is_valid = librmn.fst24_is_valid
-fst24_is_valid.argtypes = (_ct.c_char_p, )
-fst24_is_valid.restype = _ct.c_int32
+# TODO: Remove the fallback
+try:
+    fst24_is_valid = librmn.fst24_is_valid
+    fst24_is_valid.argtypes = (_ct.c_char_p, )
+    fst24_is_valid.restype = _ct.c_int32
+except AttributeError as e:
+    import sys
+    _msg = "Multiple versions of the RPN libraries loaded.  The one loaded last does not provide the librmn function fst24_is_valid and as such, RSF standard files will not be recognized as being FST files by the function rpnpy.librmn.fstd98.isFST function (see https://gitlab.science.gc.ca/MIG/python-rpn/-/work_items/41)"
+    print(f"WARNING: {_msg}", file=sys.stderr)
+
+    from .fstd98 import isFST as _isFST
+    _isFST.__doc__ += "\n\tDocumentation note added at runtime: " + _msg
+
+    from .proto import c_wkoffit as _c_wkoffit
+    from .const import WKOFFIT_TYPE_LIST as _wtl
+    def fst24_is_valid(filename):
+        candidates = (_wtl['STANDARD RANDOM 89'], _wtl['STANDARD RANDOM 98'])
+        wkoffit_result = _c_wkoffit(filename, len(filename))
+        return 1 if (wkoffit_result in candidates) else 0
+
 
 # =========================================================================
 

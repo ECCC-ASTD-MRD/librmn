@@ -24,11 +24,11 @@ See Also:
 """
 import numpy  as _np
 from math import sqrt as _sqrt
-from rpnpy.librmn import const as _rc
-from rpnpy.librmn import base as _rb
-from rpnpy.librmn import fstd98 as _rf
-from rpnpy.librmn import interp as _ri
-from rpnpy.librmn import RMNError
+from rpnpy_librmn_impl import const as _rc
+from rpnpy_librmn_impl import base as _rb
+from rpnpy_librmn_impl import fstd98 as _rf
+from rpnpy_librmn_impl import interp as _ri
+from rpnpy_librmn_impl import RMNError
 
 from rpnpy.utils  import llacar as _ll
 from rpnpy.common import integer_types as _integer_types

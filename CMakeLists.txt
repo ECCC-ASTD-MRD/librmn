@@ -403,6 +403,9 @@ add_custom_target(
     COMMENT "Extract function prototypes from C source code"
 )
 
+file(GLOB RPNPY_PROGRAMS CONFIGURE_DEPENDS bin/*)
+install(PROGRAMS ${RPNPY_PROGRAMS} DESTINATION bin)
+
 # Generate the config file for the project to be usable via cmake's find_package command
 set(CONFIG_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}-${PROJECT_VERSION}")
 

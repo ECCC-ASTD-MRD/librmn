@@ -24,9 +24,9 @@ See Also:
 
 import ctypes as _ct
 import numpy  as _np
-from rpnpy.librmn import proto as _rp
-from rpnpy.librmn  import const as _rc
-from rpnpy.librmn  import RMNError
+from rpnpy_librmn_impl import proto as _rp
+from rpnpy_librmn_impl import const as _rc
+from rpnpy_librmn_impl import RMNError
 from rpnpy.common import integer_types as _integer_types
 from rpnpy.common import C_WCHAR2CHAR as _C_WCHAR2CHAR
 from rpnpy.common import C_CHAR2WCHAR as _C_CHAR2WCHAR
