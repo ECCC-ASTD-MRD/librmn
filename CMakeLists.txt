@@ -51,8 +51,6 @@ if (NOT ("${CMAKE_C_COMPILER_ID}" STREQUAL "IntelLLVM"))
     set(RMN_LLVM_ADDRESS_SANITIZER OFF)
 endif()
 
-option(BUILD_PYTHON "Build Python interface" OFF)
-
 set(RMN_BUILD_SHARED ON)
 
 #set(FIND_LIBRARY_USE_LIB64_PATHS TRUE)
