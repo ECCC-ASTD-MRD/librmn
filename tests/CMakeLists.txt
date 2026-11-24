@@ -68,7 +68,8 @@ if (EC_INIT_DONE LESS 2)
         function(gen_test_target)
             set(options DISABLE)
             set(oneValueArgs MPI_NUM NAME)
-            set(multiValueArgs SOURCES LIBRARIES ARGUMENTS INCLUDES DEFINES ENVIRONMENT)
+            # COMMAND is a full replacement command line (multiple tokens), owned by the caller.
+            set(multiValueArgs SOURCES LIBRARIES ARGUMENTS INCLUDES DEFINES ENVIRONMENT COMMAND)
             cmake_parse_arguments(GEN_TEST "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
             if (NOT DEFINED GEN_TEST_SOURCES)
@@ -127,7 +128,11 @@ if (EC_INIT_DONE LESS 2)
             endif()
 
             if (NOT ${GEN_TEST_DISABLE})
-                add_test(NAME ${TEST_TARGET} COMMAND ${MPI_PREFIX} $<TARGET_FILE:${TEST_TARGET}> ${GEN_TEST_ARGUMENTS})
+                if (DEFINED GEN_TEST_COMMAND)
+                    add_test(NAME ${TEST_TARGET} COMMAND ${GEN_TEST_COMMAND})
+                else()
+                    add_test(NAME ${TEST_TARGET} COMMAND ${MPI_PREFIX} $<TARGET_FILE:${TEST_TARGET}> ${GEN_TEST_ARGUMENTS})
+                endif()
             endif()
 
             if (DEFINED GEN_TEST_ENVIRONMENT)
