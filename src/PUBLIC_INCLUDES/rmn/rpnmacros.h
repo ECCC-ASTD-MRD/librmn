@@ -38,7 +38,7 @@ according to the compiler
 #if defined (__INTEL_COMPILER) || defined (__INTEL_LLVM_COMPILER)
         typedef const int64_t F2Cl;
 #   elif __clang__
-        typedef const int32_t F2Cl;
+        typedef const int64_t F2Cl;
 #   elif __PGI
         typedef const int32_t F2Cl;
 #   elif __GNUC__
