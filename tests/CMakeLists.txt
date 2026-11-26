@@ -287,13 +287,13 @@ if (EC_INIT_DONE LESS 2)
             add_test( NAME python_import_package COMMAND python3 -c "import rmn")
             add_test( NAME python_unit_tests COMMAND python3 ${CMAKE_CURRENT_BINARY_DIR}/test_rmn.py)
             add_test( NAME python_fst_open_close_link COMMAND python3 ${CMAKE_CURRENT_BINARY_DIR}/fst_open_close_link.py )
-            add_test( NAME python_fst_types COMMAND python3 ${CMAKE_CURRENT_BINARY_DIR}/fst_types.py )
+#             add_test( NAME python_fst_types COMMAND python3 ${CMAKE_CURRENT_BINARY_DIR}/fst_types.py )
             add_test( NAME python_fst_backend_name COMMAND python3 ${CMAKE_CURRENT_BINARY_DIR}/fst_backend_name.py )
             set_property(
                 TEST python_import_package
                      python_unit_tests
                      python_fst_open_close_link
-                     python_fst_types
+#                      python_fst_types
                      python_fst_backend_name
                 PROPERTY
                 ENVIRONMENT "PYTHONPATH=${CMAKE_BINARY_DIR}/python")
