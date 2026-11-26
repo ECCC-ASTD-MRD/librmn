@@ -176,20 +176,17 @@ with rmn.fst24_file(filename="my-file.std", options="R/W") as f:
     # File is closed when exiting this block.
 ```
 
-### Index many files into a single pandas DataFrame
+### Index many files into a single DataFrame
 
-The `C` extension provides a function that returns a dictionary that can be
-given to the `pandas.DataFrame` constructor.
+`rmn.fst_index.read_fst` indexes whole directories of FST files (metadata only,
+no data) into a Polars or Pandas DataFrame.
 
 ```
-import rmn
-import pandas as pd
+from rmn.fst_index import read_fst
 
-many_files = [<list of file paths>]
+many_files = [<list of file paths>]   # glob patterns also work
 
-columns = rmn.get_index_columns(many_files)
-
-index = pd.DataFrame(columns)
+index = read_fst(many_files, library="pandas")   # or the default "polars"
 ```
 
 Once the metadata of records is in a `DataFrame`, we can do any data frame
