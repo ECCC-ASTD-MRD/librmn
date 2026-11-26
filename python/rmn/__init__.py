@@ -46,4 +46,4 @@ if not is_default_record_valid():
         the one in C, or that the python module does not match the version of the C rmn library.
         Please check for any recent changes to the FST record struct and make sure they are reflected in both places."""
     )
-# from .fst_index import get_index_data_frame, get_index_columns, read_fst_data_at_index, get_opdict_metadata
+# from .fst_index import read_fst, read_fst_data_at_index
