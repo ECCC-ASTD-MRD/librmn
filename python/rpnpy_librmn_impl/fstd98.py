@@ -65,11 +65,9 @@ class FSTDError(RMNError):
     >>> #...
     >>> raise rmn.FSTDError()
     Traceback (most recent call last):
-      File "/usr/lib64/python3.6/doctest.py", line 1330, in __run
-        compileflags, 1), test.globs)
       File "<doctest __main__.FSTDError[2]>", line 1, in <module>
         raise rmn.FSTDError()
-    rpnpy.librmn.fstd98.FSTDError
+    rpnpy_librmn_impl.fstd98.FSTDError
 
     See Also:
        rpnpy.librmn.RMNError

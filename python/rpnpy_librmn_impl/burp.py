@@ -96,11 +96,9 @@ class BurpError(RMNError):
     >>> #...
     >>> raise rmn.BurpError()
     Traceback (most recent call last):
-      File "/usr/lib64/python3.6/doctest.py", line 1330, in __run
-        compileflags, 1), test.globs)
       File "<doctest __main__.BurpError[2]>", line 1, in <module>
         raise rmn.BurpError()
-    rpnpy.librmn.burp.BurpError: 'Error occured while executing; '
+    rpnpy_librmn_impl.burp.BurpError: 'Error occured while executing; '
 
     See Also:
        rpnpy.librmn.RMNError
