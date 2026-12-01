@@ -429,7 +429,7 @@ contains
         if (present(grtyp)) call strncpy_f2c(grtyp, criteria % grtyp, 2)
         if (present(nomvar)) call strncpy_f2c(nomvar, criteria % nomvar, 5)
         if (present(etiket)) call strncpy_f2c(etiket, criteria % etiket, 13)
-        if (present(metadata)) criteria % metadata = metadata % json_obj
+        ! if (present(metadata)) criteria % metadata = metadata % json_obj
 
         ! Options
         if (present(ip1_all)) then

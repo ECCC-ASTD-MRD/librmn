@@ -1,5 +1,5 @@
 !> \file rmn_fst24_record.F90
-!> Encapsulation of FST record information into a derived type 
+!> Encapsulation of FST record information into a derived type
 
 !> Object oriented interface and functions for the fst24 API
 module rmn_fst24_record
@@ -211,10 +211,10 @@ contains
         this % c_self % data = this % data
 
         ! Free old c_self metadata before overwriting
-        if (.not. c_associated(this % c_self % metadata, this % metadata % json_obj)) then
-            status = meta_free(this % c_self % metadata)
+        if (.not. c_associated(this % c_self % metadata)) then
+            ! status = meta_free(this % c_self % metadata)
         end if
-        this % c_self % metadata = this % metadata % json_obj
+        ! this % c_self % metadata = this % metadata % json_obj
 
         this % c_self % file_offset = this % file_offset
         this % c_self % total_stored_bytes = this % total_stored_bytes
@@ -255,7 +255,7 @@ contains
         class(fst_record), intent(inout) :: this
 
         this % data     = this % c_self % data
-        this % metadata % json_obj = this % c_self % metadata
+        ! this % metadata % json_obj = this % c_self % metadata
 
         this % file_offset = this % c_self % file_offset
         this % total_stored_bytes = this % c_self % total_stored_bytes
@@ -264,21 +264,21 @@ contains
 
         this % dateo = this % c_self % dateo
         this % datev = this % c_self % datev
-                            
+
         this % data_type = this % c_self % data_type
         this % data_bits = this % c_self % data_bits
         this % pack_bits = this % c_self % pack_bits
         this % ni    = this % c_self % ni
         this % nj    = this % c_self % nj
         this % nk    = this % c_self % nk
-                            
+
         this % deet  = this % c_self % deet
         this % npas  = this % c_self % npas
-                            
+
         this % ip1   = this % c_self % ip1
         this % ip2   = this % c_self % ip2
         this % ip3   = this % c_self % ip3
-                            
+
         this % ig1   = this % c_self % ig1
         this % ig2   = this % c_self % ig2
         this % ig3   = this % c_self % ig3
@@ -354,7 +354,7 @@ contains
 
         success = .false.
         if (present(data)) this % data = data
-        
+
         call this % make_c_self()
         c_status = fst24_read_record(this % get_c_ptr())
         if (c_status > 0) then

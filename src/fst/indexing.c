@@ -292,44 +292,44 @@ void print_record(RecordData *data)
 }
 
 
-int get_opdict_metadata(char *rpn_name, char *result, size_t result_buffer_size)
-{
-    json_object *prof_fld = Meta_New(META_TYPE_RECORD, NULL);
-    if(prof_fld == NULL){
-        Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): Meta_New: Failed to get JSON object\n", __func__);
-        return 1;
-    }
+// int get_opdict_metadata(char *rpn_name, char *result, size_t result_buffer_size)
+// {
+//     json_object *prof_fld = Meta_New(META_TYPE_RECORD, NULL);
+//     if(prof_fld == NULL){
+//         Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): Meta_New: Failed to get JSON object\n", __func__);
+//         return 1;
+//     }
 
-    json_object *def_var = Meta_DefVarFromDict(prof_fld, rpn_name);
-    if(def_var == NULL){
-        Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): Could not get var from dict for '%s'\n", __func__, rpn_name);
-        json_object_put(prof_fld);
-        return 1;
-    }
+//     json_object *def_var = Meta_DefVarFromDict(prof_fld, rpn_name);
+//     if(def_var == NULL){
+//         Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): Could not get var from dict for '%s'\n", __func__, rpn_name);
+//         json_object_put(prof_fld);
+//         return 1;
+//     }
 
-    char *json_str = Meta_Stringify(def_var, JSON_C_TO_STRING_PLAIN);
-    if(json_str == NULL){
-        Lib_Log(APP_LIBRMN, APP_DEBUG, "%s(): Could not serialize JSON object for var '%s'\n", __func__, rpn_name);
-        result[0] = '\0';
-        json_object_put(prof_fld);
-        return 0;
-    }
+//     char *json_str = Meta_Stringify(def_var, JSON_C_TO_STRING_PLAIN);
+//     if(json_str == NULL){
+//         Lib_Log(APP_LIBRMN, APP_DEBUG, "%s(): Could not serialize JSON object for var '%s'\n", __func__, rpn_name);
+//         result[0] = '\0';
+//         json_object_put(prof_fld);
+//         return 0;
+//     }
 
-    size_t result_size = strlen(json_str) + 1;
-    Lib_Log(APP_LIBRMN, APP_DEBUG, "%s(): result_buffer_size: %d, result_size: %d\n", __func__, result_buffer_size, result_size);
-    if(result_buffer_size < result_size) {
-        Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): provided buffer size %d is too small to contain result of size %d\n", __func__, result_buffer_size, result_size);
-        json_object_put(prof_fld);
-        return 1;
-    }
+//     size_t result_size = strlen(json_str) + 1;
+//     Lib_Log(APP_LIBRMN, APP_DEBUG, "%s(): result_buffer_size: %d, result_size: %d\n", __func__, result_buffer_size, result_size);
+//     if(result_buffer_size < result_size) {
+//         Lib_Log(APP_LIBRMN, APP_ERROR, "%s(): provided buffer size %d is too small to contain result of size %d\n", __func__, result_buffer_size, result_size);
+//         json_object_put(prof_fld);
+//         return 1;
+//     }
 
-    strncpy(result, json_str, result_size);
+//     strncpy(result, json_str, result_size);
 
-    // Doing free(json_str) causes double-free if we also have
-    // json_object_put(prof_fld) which shows that it frees the
-    // string.  We also get a segfault if we do json_object_put(def_var)
-    // and json_object_put(prof_fld) so we just need to free
-    // the root one.
-    json_object_put(prof_fld);
-    return 0;
-}
+//     // Doing free(json_str) causes double-free if we also have
+//     // json_object_put(prof_fld) which shows that it frees the
+//     // string.  We also get a segfault if we do json_object_put(def_var)
+//     // and json_object_put(prof_fld) so we just need to free
+//     // the root one.
+//     json_object_put(prof_fld);
+//     return 0;
+// }
