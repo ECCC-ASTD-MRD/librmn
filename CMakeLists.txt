@@ -38,6 +38,9 @@ include(ec_compiler_presets)
 # Need to add HAVE_RMN definition for auto-registering librmn within App
 add_compile_definitions(HAVE_RMN=\"${PROJECT_VERSION}\")
 add_subdirectory(dep dep)
+# Normally HAVE_ definitions would be added by find_package(),
+# but since we add these packages as sub-directories, we need to define them manually
+add_compile_definitions(HAVE_UDUNITS2)
 add_subdirectory(App App)
 
 option(WITH_OMPI "Compile with OpenMP/MPI support" TRUE) # Enable with(-DWITH_OMPI=TRUE)
