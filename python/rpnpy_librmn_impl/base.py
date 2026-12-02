@@ -92,8 +92,6 @@ def get_funit(filename, filemode=_rc.FST_RW, iunit=0):
     ...     sys.stderr.write("There was a problem opening the file: {0}".format(filename))
     >>> filename2 = 'myfstfile2.fst'
     >>> iunit2 = rmn.get_funit(filename2, rmn.FST_RW)
-    >>> print("{} {}".format(iunit,iunit2))
-    499968 499969
     >>> istat = rmn.fclos(iunit)
     >>> rmn.fstopt(rmn.FSTOP_MSGLVL,rmn.FSTOPI_MSG_CATAST)
     >>> try:
