@@ -1,3 +1,4 @@
+#!/bin/bash
 
 build_dir=$1 # Needed to find librmn.so
 
