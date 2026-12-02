@@ -14,7 +14,7 @@
 #include "fst98_internal.h"
 #include "fst24_backend.h"
 #include "rmn/fnom.h"
-#include "rmn/Meta.h"
+// #include "rmn/Meta.h"
 #include "xdf98.h"
 #include "rmn/swap_buffer.h"
 
@@ -893,12 +893,12 @@ int32_t is_actual_match(fst_record* const record, const fst_query* const query) 
 
     // If metadata search is specified, look for a match or carry on looking
     if (query->search_meta != NULL) {
-        if (!fst24_read_metadata(record)) {
-            Lib_Log(APP_LIBFST, APP_ERROR, "%s: Unable to read metadata while doing search (%s)\n", __func__, query->file->path);
-            return FALSE;
-        }
+        // if (!fst24_read_metadata(record)) {
+        //     Lib_Log(APP_LIBFST, APP_ERROR, "%s: Unable to read metadata while doing search (%s)\n", __func__, query->file->path);
+        //     return FALSE;
+        // }
 
-        if (!Meta_Match(query->search_meta, record->metadata, FALSE)) return FALSE;
+        // if (!Meta_Match(query->search_meta, record->metadata, FALSE)) return FALSE;
     }
 
     return TRUE;

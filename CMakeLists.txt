@@ -37,10 +37,6 @@ include(ec_compiler_presets)
 
 # Need to add HAVE_RMN definition for auto-registering librmn within App
 add_compile_definitions(HAVE_RMN=\"${PROJECT_VERSION}\")
-add_subdirectory(dep dep)
-# Normally HAVE_ definitions would be added by find_package(),
-# but since we add these packages as sub-directories, we need to define them manually
-add_compile_definitions(HAVE_UDUNITS2)
 add_subdirectory(App App)
 
 option(WITH_OMPI "Compile with OpenMP/MPI support" TRUE) # Enable with(-DWITH_OMPI=TRUE)
@@ -57,9 +53,6 @@ endif()
 set(RMN_BUILD_SHARED ON)
 
 #set(FIND_LIBRARY_USE_LIB64_PATHS TRUE)
-#find_package(json-c CONFIG REQUIRED)
-#find_package(UDUNITS2)
-find_package(LibXml2 REQUIRED)
 
 include(ec_doxygen)
 
@@ -144,13 +137,13 @@ set(TARGETS rmn-static)
 
 # Build static library from source files
 add_library(rmn-static STATIC ${PROJECT_C_FILES} ${PROJECT_F_FILES} ${PROJECT_H_FILES})
-target_link_libraries(rmn-static PUBLIC App-static json-c-static libudunits2-static LibXml2::LibXml2 dl)
-add_dependencies(rmn-static rmn_build_info json-c libudunits2-static)
+target_link_libraries(rmn-static PUBLIC App-static dl)
+add_dependencies(rmn-static rmn_build_info )
 
 # Build shared library from object of rmn
 if (${RMN_BUILD_SHARED})
     add_library(rmn-shared SHARED $<TARGET_OBJECTS:rmn-static>)
-    target_link_libraries(rmn-shared PUBLIC App-shared json-c libudunits2-shared LibXml2::LibXml2 dl)
+    target_link_libraries(rmn-shared PUBLIC App-shared dl)
     list(APPEND TARGETS rmn-shared)
 endif()
 
@@ -191,15 +184,15 @@ if(WITH_OMPI AND OpenMP_FOUND AND MPI_FOUND)
     # Build static library from source files
     add_library(rmn-ompi-static STATIC ${PROJECT_C_FILES} ${PROJECT_F_FILES})
     target_link_libraries(rmn-ompi-static PUBLIC
-        App-ompi-static json-c-static libudunits2-static LibXml2::LibXml2 OpenMP::OpenMP_C OpenMP::OpenMP_Fortran MPI::MPI_C MPI::MPI_Fortran dl)
+        App-ompi-static OpenMP::OpenMP_C OpenMP::OpenMP_Fortran MPI::MPI_C MPI::MPI_Fortran dl)
     target_compile_definitions(rmn-ompi-static PUBLIC HAVE_MPI HAVE_OPENMP)
-    add_dependencies(rmn-ompi-static rmn_build_info json-c libudunits2-static)
+    add_dependencies(rmn-ompi-static rmn_build_info)
 
     # Build shared library from objects of rmn-ompi
     if(${RMN_BUILD_SHARED})
         add_library(rmn-ompi-shared SHARED $<TARGET_OBJECTS:rmn-ompi-static>)
         target_link_libraries(rmn-ompi-shared PUBLIC
-            App-ompi-shared json-c libudunits2-shared LibXml2::LibXml2 OpenMP::OpenMP_C OpenMP::OpenMP_Fortran MPI::MPI_C MPI::MPI_Fortran dl)
+            App-ompi-shared OpenMP::OpenMP_C OpenMP::OpenMP_Fortran MPI::MPI_C MPI::MPI_Fortran dl)
         target_compile_definitions(rmn-ompi-shared PUBLIC HAVE_MPI HAVE_OPENMP)
     endif()
 

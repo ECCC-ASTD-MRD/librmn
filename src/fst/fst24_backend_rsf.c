@@ -19,7 +19,7 @@
 #include "rsf_internal.h"
 #include "fst24_backend.h"
 #include "fst24_backend_rsf.h"
-#include "rmn/Meta.h"
+// #include "rmn/Meta.h"
 
 extern const char * const FST_TYPE_NAMES[];
 
@@ -312,19 +312,19 @@ int32_t fst24_write_rsf(
     size_t rec_metadata_size = dir_metadata_size;
     uint16_t ext_metadata_size = 0;
     if (record->metadata) {
-       if (!image_mode_copy) {
-          fst24_bounds(record,&dmin,&dmax);
-          if (!Meta_DefData(record->metadata, record->ni, record->nj, record->nk, FST_TYPE_NAMES[data_type],
-                            "lorenzo", record->pack_bits, record->data_bits, dmin, dmax)) {
-             Lib_Log(APP_LIBFST, APP_ERROR, "%s: Invalid metadata profile\n", __func__);
-             return(ERR_METADATA);
-          }
-       }
-       if ((metastr = Meta_Stringify(record->metadata,JSON_C_TO_STRING_PLAIN)) != NULL) {
-          metalen = strlen(metastr) + 1; // Include null character
-          ext_metadata_size = (metalen + 3) / 4; // Round up to 4 bytes
-          rec_metadata_size += ext_metadata_size;
-       }
+    //    if (!image_mode_copy) {
+    //       fst24_bounds(record, &dmin, &dmax);
+    //       if (!Meta_DefData(record->metadata, record->ni, record->nj, record->nk, FST_TYPE_NAMES[data_type],
+    //                         "lorenzo", record->pack_bits, record->data_bits, dmin, dmax)) {
+    //          Lib_Log(APP_LIBFST, APP_ERROR, "%s: Invalid metadata profile\n", __func__);
+    //          return(ERR_METADATA);
+    //       }
+    //    }
+    //    if ((metastr = Meta_Stringify(record->metadata,JSON_C_TO_STRING_PLAIN)) != NULL) {
+    //       metalen = strlen(metastr) + 1; // Include null character
+    //       ext_metadata_size = (metalen + 3) / 4; // Round up to 4 bytes
+    //       rec_metadata_size += ext_metadata_size;
+    //    }
     }
 
     record->do_not_touch.num_search_keys = dir_metadata_size;
@@ -704,10 +704,10 @@ int32_t fst24_rewrite_meta_rsf(
     uint16_t ext_meta_words = 0; // 32-bit words
     char* meta_str = NULL;
     if (record->metadata != NULL) {
-        if ((meta_str = Meta_Stringify(record->metadata,JSON_C_TO_STRING_PLAIN)) != NULL) {
-            ext_meta_bytes = strlen(meta_str) + 1; // Include null character
-            ext_meta_words = (ext_meta_bytes + 3) / 4; // Round up to 4 bytes
-        }
+        // if ((meta_str = Meta_Stringify(record->metadata,JSON_C_TO_STRING_PLAIN)) != NULL) {
+        //     ext_meta_bytes = strlen(meta_str) + 1; // Include null character
+        //     ext_meta_words = (ext_meta_bytes + 3) / 4; // Round up to 4 bytes
+        // }
     }
 
     // Put info together in a single array
@@ -804,7 +804,7 @@ fst_record fst24_decode_data_rsf(
     // Extract metadata from record if present
     if (rec.do_not_touch.extended_meta_size > 0) {
         // Located after the search keys
-        rec.metadata = Meta_Parse((char*)((uint32_t*)rsf_rec.meta + rec.do_not_touch.num_search_keys));
+        // rec.metadata = Meta_Parse((char*)((uint32_t*)rsf_rec.meta + rec.do_not_touch.num_search_keys));
     }
 
     // Unpack the data
@@ -904,7 +904,7 @@ int32_t fst24_read_record_rsf(
     // Extract metadata from record if present
     if (record_fst->do_not_touch.extended_meta_size > 0) {
         // Located after the search keys
-        record_fst->metadata = Meta_Parse((char*)((uint32_t*)record_rsf->meta + record_fst->do_not_touch.num_search_keys));
+        // record_fst->metadata = Meta_Parse((char*)((uint32_t*)record_rsf->meta + record_fst->do_not_touch.num_search_keys));
     }
 
     // Extract data
@@ -977,7 +977,7 @@ static void* rsf_read_data_map(fst_record* record) {
 
 static void* rsf_read_metadata(fst_record* record) {
     if (record->do_not_touch.fst_version > 0) {
-        record->metadata = Meta_Parse((const char*)(record->do_not_touch.stringified_meta));
+        // record->metadata = Meta_Parse((const char*)(record->do_not_touch.stringified_meta));
         return record->metadata; // If version > 0, we already have it.
     }
     if (fst24_read_record_rsf(record, 0, 1) != 0) {
