@@ -4,14 +4,15 @@ build_dir=$1 # Needed to find librmn.so
 
 export CMCCONST=/home/smco502/datafiles/constants
 export ATM_MODEL_DFILES=/fs/ssm/eccc/mrd/rpn/MIG/GEM/d/gem-data/gem-data_4.2.0/gem-data_4.2.0_all/share/data/dfiles
-. r.load.dot /home/phc001/site7/MIG/ENV/rpnpy/4.2.0
+
+. r.load.dot /home/sici000/ords/ci_bootstrap/rpnpy/3.0.0
 
 # Make the files available as a package
 export PYTHONPATH=$(cd -P $(dirname $0)/../python/ && pwd):$PYTHONPATH
 export LD_LIBRARY_PATH=${build_dir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 echo "PYTHONPATH=${PYTHONPATH}"
 
-# TODO: These three checks are mainly to help me find mistakes made modifying
+# NOTE: These three checks are mainly to help me find mistakes made modifying
 # this file (for example mistakes in changing the path of rpnpy or setting the
 # build dir)
 if ! python3 -c "import rpnpy.version" ; then
