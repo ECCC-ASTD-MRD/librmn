@@ -11,7 +11,7 @@ export PYTHONPATH=$(cd -P $(dirname $0)/../python/ && pwd):$PYTHONPATH
 export LD_LIBRARY_PATH=${build_dir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 echo "PYTHONPATH=${PYTHONPATH}"
 
-# TODO: These three checks are mainly to help me find mistakes made modifying
+# NOTE: These three checks are mainly to help me find mistakes made modifying
 # this file (for example mistakes in changing the path of rpnpy or setting the
 # build dir)
 if ! python3 -c "import rpnpy.version" ; then
