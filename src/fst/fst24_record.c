@@ -4,7 +4,7 @@
 #include <string.h>
 
 #include <App.h>
-#include "rmn/Meta.h"
+// #include "rmn/Meta.h"
 #include "rmn/convert_ip.h"
 #include "rsf_internal.h"
 
@@ -87,11 +87,11 @@ int32_t fst24_record_free(
         record->do_not_touch.alloc = 0;
         if (!(record->do_not_touch.flags & FST_REC_ASSIGNED))
             free(record->data);
-        record->data = NULL; 
+        record->data = NULL;
     }
 
     // Extended metadata
-    Meta_Free(record->metadata);
+    // Meta_Free(record->metadata);
     record->metadata = NULL;
 
     // Data map
@@ -132,9 +132,9 @@ void fst24_record_print(const fst_record* record) {
         "  grtyp:  \"%s\"\n"
         "  nomvar: \"%s\"\n"
         "  etiket: \"%s\"\n",
-        record->do_not_touch.version, record->file, record->data, record->metadata, 
+        record->do_not_touch.version, record->file, record->data, record->metadata,
         record->do_not_touch.flags,
-        record->do_not_touch.alloc, record->do_not_touch.handle, 
+        record->do_not_touch.alloc, record->do_not_touch.handle,
         record->data_blocks.size_x, record->data_blocks.size_y, record->data_blocks.map_size, record->data_blocks.map,
         (int64_t)record->file_offset, // print as signed int, since it can be -1 when not set
         record->total_stored_bytes,
@@ -489,7 +489,7 @@ void fst24_record_print_short(
 
     if (to_print.metadata > 0) {
         fst24_read_metadata((fst_record*)record);
-        Lib_Log(APP_LIBFST, APP_VERBATIM, "%s\n", Meta_Stringify(record->metadata,JSON_C_TO_STRING_SPACED));
+        // Lib_Log(APP_LIBFST, APP_VERBATIM, "%s\n", Meta_Stringify(record->metadata,JSON_C_TO_STRING_SPACED));
     }
 
 }
@@ -500,7 +500,7 @@ int32_t fst24_record_is_valid(const fst_record* record) {
         Lib_Log(APP_LIBFST, APP_DEBUG, "%s: Record pointer is NULL\n", __func__);
         return 0;
     }
-    
+
     if (record->do_not_touch.version != default_fst_record.do_not_touch.version) {
         Lib_Log(APP_LIBFST, APP_DEBUG, "%s: Version number (%ld) is wrong (should be %ld)! This means that either:\n"
                 "  - The given address does not point to an initialized fst_record struct\n"
@@ -697,7 +697,7 @@ void make_search_criteria(
             fst98_mask->nomvar = 0;
         }
         else {
-            fst98_mask->nomvar = 
+            fst98_mask->nomvar =
                 (fst_char_is_wildcard(nomvar[0]) << 18) |
                 (fst_char_is_wildcard(nomvar[1]) << 12) |
                 (fst_char_is_wildcard(nomvar[2]) <<  6) |
@@ -789,7 +789,7 @@ void fill_with_search_meta(
     record->do_not_touch.fst_version = default_fst_record.do_not_touch.fst_version;
     record->do_not_touch.num_search_keys = sizeof(stdf_dir_keys) / sizeof(uint32_t); // Default for XDF
 
-    Meta_Free(record->metadata);
+    // Meta_Free(record->metadata);
     record->do_not_touch.extended_meta_size = 0;
     record->metadata = NULL;
     record->do_not_touch.stringified_meta = NULL;
@@ -856,7 +856,7 @@ void fill_with_search_meta(
                 record->data_bits = 32;
             }
         }
-        
+
         // Sanity check
         if (record->pack_bits > record->data_bits) {
             Lib_Log(APP_LIBFST, APP_WARNING,
@@ -922,7 +922,7 @@ int32_t fst24_record_copy_metadata(
 
     if (dest == NULL || src == NULL) return 0;
     if (dest->do_not_touch.version != src->do_not_touch.version) {
-        Lib_Log(APP_LIBFST, APP_ERROR, "%s: Incompatible record version (%d != %d)\n",__func__,dest->do_not_touch.version,src->do_not_touch.version);    
+        Lib_Log(APP_LIBFST, APP_ERROR, "%s: Incompatible record version (%d != %d)\n",__func__,dest->do_not_touch.version,src->do_not_touch.version);
         return 0;
     }
 
@@ -961,12 +961,12 @@ int32_t fst24_record_copy_metadata(
     }
 
     if (what&FST_META_EXT) {
-        if (src->metadata) {
-            if (dest->metadata) {
-                Meta_Free(dest->metadata);
-            }
-            dest->metadata=Meta_Copy(src->metadata);
-        }
+        // if (src->metadata) {
+        //     if (dest->metadata) {
+        //         Meta_Free(dest->metadata);
+        //     }
+        //     dest->metadata=Meta_Copy(src->metadata);
+        // }
     }
 
     return 1;
@@ -985,7 +985,7 @@ int32_t fst24_record_has_same_info(const fst_record* a, const fst_record* b) {
     // if (a->file_offset != b->file_offset) return 0;
     // if (a->total_stored_bytes != b->total_stored_bytes) return 0;
     if (a->dateo != b->dateo) return 0;
-//    if (a->datev != b->datev) return 0; // not to be included int check as it is derived from other info    
+//    if (a->datev != b->datev) return 0; // not to be included int check as it is derived from other info
     if (a->data_type != b->data_type) return 0;
     if (a->data_bits != b->data_bits) return 0;
     if (a->pack_bits != b->pack_bits) return 0;
@@ -1048,7 +1048,7 @@ void fst24_record_diff(const fst_record* a, const fst_record* b) {
     if (a->data_blocks.size_y != b->data_blocks.size_y)
         Lib_Log(APP_LIBFST, APP_ALWAYS, "%s: Data blocks size y: a = %d, b = %d)\n", __func__, a->data_blocks.size_y, b->data_blocks.size_y);
     if (a->data_blocks.map_size != b->data_blocks.map_size)
-        Lib_Log(APP_LIBFST, APP_ALWAYS, "%s: Data blocks map size: a = %d, b = %d)\n", __func__, a->data_blocks.map_size, b->data_blocks.map_size);   
+        Lib_Log(APP_LIBFST, APP_ALWAYS, "%s: Data blocks map size: a = %d, b = %d)\n", __func__, a->data_blocks.map_size, b->data_blocks.map_size);
     if (a->data_blocks.map != b->data_blocks.map)
         Lib_Log(APP_LIBFST, APP_ALWAYS, "%s: Data blocks map: a = %p, b = %p)\n", __func__, a->data_blocks.map, b->data_blocks.map);
     if (a->file_offset != b->file_offset)
@@ -1200,13 +1200,13 @@ void print_search_meta(const search_metadata* const keys, const fst_file_type ty
 //! *Does not free any memory!*
 void fst_record_copy_info(fst_record* const dest, const fst_record* const src) {
     const fst_record* actual_src = src ? src : &default_fst_record;
-    Meta_Free(dest->metadata);
+    // Meta_Free(dest->metadata);
     const int64_t flags = dest->do_not_touch.flags;
     const int64_t alloc = dest->do_not_touch.alloc;
     void* const data  = dest->data;
     *dest = *actual_src;
     dest->do_not_touch.flags = flags;
     dest->do_not_touch.alloc = alloc;
-    dest->data  = data;
-    dest->metadata = json_object_get(actual_src->metadata); // This increments its reference count
+    dest->data = data;
+    // dest->metadata = json_object_get(actual_src->metadata); // This increments its reference count
 }

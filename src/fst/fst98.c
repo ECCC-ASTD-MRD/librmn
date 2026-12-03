@@ -2510,7 +2510,8 @@ int c_fstinfx_xdf(
         if (lhandle > 0) {
             int index_h = INDEX_FROM_HANDLE(lhandle);
             if (index_h != index) {
-                Lib_Log(APP_LIBFST, APP_ERROR, "%s: invalid handle=%d, or iun=%d\n", __func__, lhandle, iun);
+                Lib_Log(APP_LIBFST, APP_ERROR, "%s: invalid handle=%d (gives index=%d instead of %d), or iun=%d\n",
+                    __func__, lhandle, index_h, index, iun);
                 free(stdf_entry);
                 free(search_mask);
                 return ERR_BAD_HNDL;
@@ -2563,6 +2564,31 @@ int c_fstinfx_xdf(
     return lhandle;
 }
 
+//! Walk the linked chain starting at start_index and return the index of the file that owns
+//! the given record handle, or -1 if no file in the chain owns it. Used when doing a search in a set of linked files.
+static int find_chain_file_from_handle(
+    const int handle,       //!< [in] Record handle to look for (encodes the file it came from)
+    const int start_index   //!< [in] fnom index of the first file in the chain to search
+) {
+    int file_index = start_index;
+    while (file_index >= 0) {
+        if (FGFDT[file_index].attr.rsf == 1) {
+            if (FGFDT[file_index].rsf_fh.p != NULL &&
+                (int32_t)RSF_Key64_to_file_slot(RSF_Key64(handle)) == RSF_Get_file_slot(FGFDT[file_index].rsf_fh)) {
+                return file_index;
+            }
+        }
+        else {
+            const int xdf_index = file_index_xdf(FGFDT[file_index].iun);
+            if (xdf_index >= 0 && INDEX_FROM_HANDLE(handle) == xdf_index) {
+                return file_index;
+            }
+        }
+        file_index = fst98_open_files[file_index].next_file;
+    }
+    return -1;
+}
+
 //! Locate the next record that matches the search keys continuing from the position corresponding to the provided handle
 int c_fstinfx(
     //! [in] Handle from which the search begins.  Start from the beginning when handle = -2
@@ -2607,7 +2633,21 @@ int c_fstinfx(
     strncpy(info->inf_param.typvar, in_typvar, FST_TYPVAR_LEN);
     strncpy(info->inf_param.etiket, in_etiket, FST_ETIKET_LEN);
 
+    // The starting handle is only valid for the file it came from. When continuing from a specific record (handle > 0)
+    // in a chain of linked files, we must start the search at the file that actually owns the handle so its backend
+    // accepts it.
+    if (handle > 0) {
+        const int owner = find_chain_file_from_handle(handle, index_fnom);
+        if (owner < 0) {
+            Lib_Log(APP_LIBFST, APP_ERROR, "%s: handle=%d does not belong to any file in the chain starting at iun=%d\n",
+                    __func__, handle, iun);
+            return ERR_BAD_HNDL;
+        }
+        index_fnom = owner;
+    }
+
     int status = -1;
+    int cur_handle = handle;
     while (index_fnom >= 0) {
         Lib_Log(APP_LIBFST, APP_DEBUG, "%s: Looking at file %d (iun %d), type %s, next %d, IP all flags %d %d %d\n",
                 __func__, index_fnom, FGFDT[index_fnom].iun, FGFDT[index_fnom].attr.rsf ? "RSF" : "XDF", fst98_open_files[index_fnom].next_file,
@@ -2616,11 +2656,11 @@ int c_fstinfx(
         fst98_open_files[index_fnom].search_done = 0;
 
         if (FGFDT[index_fnom].attr.rsf == 1) {
-            status = c_fstinfx_rsf(handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, in_etiket, ip1, ip2, ip3, in_typvar,
+            status = c_fstinfx_rsf(cur_handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, in_etiket, ip1, ip2, ip3, in_typvar,
                                    in_nomvar, 0);
         }
         else if (FGFDT[index_fnom].attr.rsf == 0) {
-            status = c_fstinfx_xdf(handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, in_etiket, ip1, ip2, ip3, in_typvar, in_nomvar);
+            status = c_fstinfx_xdf(cur_handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, in_etiket, ip1, ip2, ip3, in_typvar, in_nomvar);
         }
 
         if (status > 0) return status; // Found it!
@@ -2629,6 +2669,7 @@ int c_fstinfx(
         if (status < 0 && status != ERR_NOT_FOUND) return status;
 
         fst98_open_files[index_fnom].search_done = 1; // Indicate search is complete in this file
+        cur_handle = -2; // Start from the beginning of the next file in the chain
         index_fnom = fst98_open_files[index_fnom].next_file; // Go to next file in linked list
     }
 
@@ -3009,16 +3050,30 @@ int c_fstlirx(
         return ERR_NO_FNOM;
     }
 
+    // The starting handle is only valid for the file it came from. When continuing from a specific record (handle > 0)
+    // in a chain of linked files, we must start the search at the file that actually owns the handle so its backend
+    // accepts it.
+    if (handle > 0) {
+        const int owner = find_chain_file_from_handle(handle, index_fnom);
+        if (owner < 0) {
+            Lib_Log(APP_LIBFST, APP_ERROR, "%s: handle=%d does not belong to any file in the chain starting at iun=%d\n",
+                    __func__, handle, iun);
+            return ERR_BAD_HNDL;
+        }
+        index_fnom = owner;
+    }
+
     int status = -1;
+    int cur_handle = handle;
     while (index_fnom >= 0) {
         Lib_Log(APP_LIBFST, APP_DEBUG, "%s: Looking at file %d (iun %d), type %s, next %d\n",
                 __func__, index_fnom, FGFDT[index_fnom].iun, FGFDT[index_fnom].attr.rsf ? "RSF" : "XDF", fst98_open_files[index_fnom].next_file);
 
         if (FGFDT[index_fnom].attr.rsf == 1) {
-            status = c_fstlirx_rsf(field, handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
+            status = c_fstlirx_rsf(field, cur_handle, FGFDT[index_fnom].iun, index_fnom, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
         }
         else if (FGFDT[index_fnom].attr.rsf == 0) {
-            status = c_fstlirx_xdf(field, handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
+            status = c_fstlirx_xdf(field, cur_handle, FGFDT[index_fnom].iun, ni, nj, nk, datev, etiket, ip1, ip2, ip3, typvar, nomvar);
         }
 
         if (status > 0) return status; // Found it!
@@ -3026,7 +3081,8 @@ int c_fstlirx(
         // Stop if error, but we continue looking if it's just because we didn't find a match
         if (status < 0 && status != ERR_NOT_FOUND) return status;
 
-        index_fnom = fst98_open_files[index_fnom].next_file;
+        cur_handle = -2; // Start from the beginning of the next file in the chain
+        index_fnom = fst98_open_files[index_fnom].next_file; // Go to next file in linked list
     }
 
     if (ip1s_flag || ip2s_flag || ip3s_flag) init_ip_vals();

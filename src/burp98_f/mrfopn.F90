@@ -123,11 +123,11 @@ integer function mrfopn(iun, inmode)
     endif
 
     if (index(mode, 'CREATE') .ne. 0) then
-        write(app_msg, "('MRFOPN: UNITE = ',I3,' Fichier rapport est cree')") iun
+        write(app_msg, "('MRFOPN: UNITE = ',I6,' Fichier rapport est cree')") iun
         call lib_log(app_libfst,app_trivial,app_msg)
     endif
 
-    write(app_msg, "('MRFOPN: UNITE = ',I3,' Fichier rapport est ouvert')") iun
+    write(app_msg, "('MRFOPN: UNITE = ',I6,' Fichier rapport est ouvert')") iun
     call lib_log(app_libfst,app_trivial,app_msg)
 
     mrfopn = nombre

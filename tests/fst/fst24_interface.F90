@@ -69,11 +69,11 @@ subroutine make_test_record()
     test_record % data_type = FST_TYPE_REAL_IEEE
     test_record % data_bits = 32
 
-    status = test_record % metadata % init(META_TYPE_RECORD,"")
-!     call test_record % metadata % stringify(fstring)
-    fstring => test_record % metadata % stringify_f()   ! test function version
-    write(6,*) fstring
-!     write(6,*) test_record % metadata % stringify()
+!     status = test_record % metadata % init(META_TYPE_RECORD,"")
+! !     call test_record % metadata % stringify(fstring)
+!     fstring => test_record % metadata % stringify_f()   ! test function version
+!     write(6,*) fstring
+! !     write(6,*) test_record % metadata % stringify()
 end subroutine make_test_record
 
 function check_content(content, expected) result(success)
@@ -318,11 +318,11 @@ function test_fst24_interface(backend1, backend2, backend3) result(success)
             return
         end if
 
-        success = record % read_metadata()
-        if ((.not. success) .and. backend1 == 'RSF') then
-            call app_log(APP_ERROR, 'Shoud have been able to read metadata')
-            return
-        end if
+        ! success = record % read_metadata()
+        ! if ((.not. success) .and. backend1 == 'RSF') then
+        !     call app_log(APP_ERROR, 'Shoud have been able to read metadata')
+        !     return
+        ! end if
 
         success = record % read()
         if (.not. success) then

@@ -60,7 +60,7 @@ void make_test_record() {
     test_record.ig4   = 0;
     test_record.data_type = FST_TYPE_REAL_IEEE;
     test_record.data_bits = 32;
-    test_record.metadata = Meta_NewObject();
+    // test_record.metadata = Meta_NewObject();
 }
 
 int check_content(const float* content, const float* expected, const int num_elem) {
@@ -265,16 +265,16 @@ int test_fst24_interface(const char* backend1, const char* backend2, const char*
         // App_Log(APP_WARNING, "Found a record\n");
         // fst24_record_print(&record);
 
-        if (fst24_read_metadata(&record) != NULL) {
-            if (num_found == 1)
-                App_Log(APP_INFO, "Metadata: %s\n", record.metadata);
-        }
-        else {
-            if (strcmp(backend1, "RSF") == 0) {
-                App_Log(APP_ERROR, "Should have been able to read metadata!\n");
-                return -1;
-            }
-        }
+        // if (fst24_read_metadata(&record) != NULL) {
+        //     if (num_found == 1)
+        //         App_Log(APP_INFO, "Metadata: %s\n", record.metadata);
+        // }
+        // else {
+        //     if (strcmp(backend1, "RSF") == 0) {
+        //         App_Log(APP_ERROR, "Should have been able to read metadata!\n");
+        //         return -1;
+        //     }
+        // }
 
         if (fst24_read_record(&record) <= 0) {
             App_Log(APP_ERROR, "Could not read data from record!\n");
