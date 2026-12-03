@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# Author: Stephane Chamberland <stephane.chamberland@canada.ca>
+# Copyright: LGPL 2.1
+"""
+Print a list of selected records in RPNStd file(s) along with requested meta and stats.
+
+Examples:
+    rpy.fstlist2 -k --stats \
+        -i $ATM_MODEL_DFILES/bcmk/2009042700_000 \
+        --nomvar '^^' '>>' '!!' HY  ## Excludes these nomvar
+
+    rpy.fstlist2 -k \
+       --format '{nomvar}; {vdatev}; {level:<19}; {mean:<16}; {std:<15}; {min:<9}; {max:<9}' \
+       -i $ATM_MODEL_DFILES/bcmk/2009042700_000 \
+       --nomvar '^^' '>>' '!!' HY  ## Excludes these nomvar
+ 
+    rpy.fstlist2 \
+       --format '{nomvar}; {vdatev}; lvl={levelval:8.4f} {levelunit:<4}; mean={mean:10.3e}; std={std:10.3e}; min={min:10.3e}; max={max:<10.3e}' \
+       -i $ATM_MODEL_DFILES/bcmk/2009042700_000 \
+       --nomvar '^^' '>>' '!!' HY  ## Excludes these nomvar
+
+"""
+
+import sys
+import argparse
+import logging
+import rpnpy.librmn.all as rmn
+from rpnpy.rpndate import *
+
+def compare_meta(meta, matchIn, matchOut, verbose):
+    """
+    """
+    keylist = ('nomvar', 'typvar', 'etiket', 'ip1', 'ip2', 'ip3', 'datev')
+    for key in keylist:
+        ## val = getattr(args,'f_'+key)
+        val = matchIn[key] if key in matchIn.keys() else []
+        metaval = meta[key].strip().lower() if isinstance(meta[key], str) else meta[key]
+        if not (len(val) == 0 or val[0] in (-1,' ') or metaval in val):
+            if verbose > 1:
+                logging.info('{0} : No match for key {1}: {2} not in {3}' \
+                             .format(meta['nomvar'],key,metaval,val))
+            return False
+        ## val = getattr(args,'e_'+key)
+        val = matchOut[key] if key in matchOut.keys() else []
+        metaval = meta[key].strip().lower() if isinstance(meta[key], str) else meta[key]
+        if len(val) > 0 and metaval in val:
+            if verbose > 1:
+                logging.info('{0} : Matching exclude  key {1}: {2} in {3}' \
+                      .format(meta['nomvar'],key,meta[key],val))
+            return False
+    return True
+
+
+def select_meta(inFile, matchIn, matchOut, verbose):
+    """
+    """
+    klist = []
+    nomvarlist = matchIn['nomvar'] if 'nomvar' in matchIn.keys() else [' ']
+    if len(nomvarlist) == 0: nomvarlist = [' ']
+    for nomvar in nomvarlist:
+        klist0 = rmn.fstinl(inFile, nomvar=nomvar)
+        if verbose > 1:
+            logging.info('Found {0} records matching "{1}"' \
+                         .format(len(klist0),nomvar))
+        for key in klist0:
+            meta = rmn.fstprm(key)
+            if compare_meta(meta, matchIn, matchOut, verbose):
+                klist.append(key)
+    if len(klist) == 0:
+        if verbose > 0:
+            logging.info('No Matching records.\n')
+        else:
+            klist = sorted(list(set(klist)))
+            if verbose > 0:
+                logging.info('Found {0} matching records.\n'.format(len(klist)))
+    return klist
+
+
+def set_vdate(meta):
+    meta['vdateo'] = -1
+    meta['vdatev'] = -1
+    try:
+        if meta['dateo'] != 0:
+            d = RPNDate(meta['dateo'])
+            meta['vdateo'] = str(d)
+            nsec = int(meta['deet']) * int(meta['npas'])
+            meta['vdatev'] = (d.toDateTime() + datetime.timedelta(0,nsec)).strftime('%Y%m%d.%H%M%S')
+    except:
+        pass
+    return meta
+
+
+def set_level(meta):
+    meta['level'] = -1
+    try:
+        (rp1, rp2, rp3) = rmn.DecodeIp(meta['ip1'],meta['ip2'],meta['ip3'])
+        units = rmn.kindToString(rp1.kind)
+        if rp1.v1 == rp1.v2:
+            meta['level'] = str(rp1.v1)+units
+            meta['levelval'] = rp1.v1
+            meta['levelunit'] = units
+        else:
+            meta['level'] = '['+str(rp1.v1)+' - '+str(rp1.v1)+'] '+units
+            meta['levelval'] = '['+str(rp1.v1)+' - '+str(rp1.v1)+'] '
+            meta['levelunit'] = units
+    except:
+        pass
+    return meta
+    
+def set_time(meta):
+    meta['time'] = -1
+    try:
+        (rp1, rp2, rp3) = rmn.DecodeIp(meta['ip1'],meta['ip2'],meta['ip3'])
+        units = rmn.kindToString(rp2.kind)
+        if rp2.v1 == rp2.v2:
+            meta['time'] = str(rp2.v1)+units
+            meta['timeval'] = rp2.v1
+            meta['timeunit'] = units
+        else:
+            meta['time'] = '['+str(rp2.v1)+' - '+str(rp2.v1)+'] '+units
+            meta['timeval'] = '['+str(rp2.v1)+' - '+str(rp2.v1)+'] '
+            meta['timeunit'] = units
+    except:
+        pass
+    return meta
+
+def set_xg(inFileId, meta):
+    meta['xg1234'] = '-1 -1 -1 -1'
+    try:
+        grid = rmn.readGrid(inFileId, meta)
+        if not grid['grtyp'].upper() in ('Z','Y','#','U','X'):
+            meta['xg1234'] = ','.join([str(x) for x in (grid['grtyp'], grid['xg1'], grid['xg2'], grid['xg3'], grid['xg4'])])
+        else:
+            meta['xg1234'] = ','.join([str(x) for x in (grid['grtyp'], grid['grref'], grid['xg1'], grid['xg2'], grid['xg3'], grid['xg4'])])
+    except:
+        pass
+    return meta
+
+
+def print_list(inputFile, out_format, withkeys, matchIn, matchOut):
+    """
+    """
+    try:
+        inFileId = rmn.fstopenall(inputFile, rmn.FST_RO)
+    except:
+        logging.error('Problem opening the file: {0}\n'\
+                      .format(str(inputFile)))
+        raise
+
+    tmpstr = out_format.lower()
+    dovdatev = (tmpstr != tmpstr.replace('{vdatev}','')
+                                .replace('{vdatev:',''))
+    dolevel  = (tmpstr != tmpstr.replace('{level}','')
+                                .replace('{level:','')
+                                .replace('{levelval}','')
+                                .replace('{levelval:','')
+                                .replace('{levelunit}','')
+                                .replace('{levelunit:','')
+        )
+    dotime   = (tmpstr != tmpstr.replace('{time}','')
+                                .replace('{time:','')
+                                .replace('{timeval}','')
+                                .replace('{timeval:','')
+                                .replace('{timeunit}','')
+                                .replace('{timeunit:','')
+        )
+    doxg     = (tmpstr != tmpstr.replace('{xg1234}','')
+                                .replace('{xg1234:',''))
+    domin    = (tmpstr != tmpstr.replace('{min}','')
+                                .replace('{min:',''))
+    domax    = (tmpstr != tmpstr.replace('{max}','')
+                                .replace('{max:',''))
+    domean   = (tmpstr != tmpstr.replace('{mean}','')
+                                .replace('{mean:',''))
+    dostd    = (tmpstr != tmpstr.replace('{std}','')
+                                .replace('{std:',''))
+    dostats  = (domin or domax or domean or dostd)
+    
+    if dostats:
+        rmn.fstopt(rmn.FSTOP_MSGLVL,rmn.FSTOPI_MSG_CATAST)
+            
+    try:
+        verbose = 0
+        klist = select_meta(inFileId, matchIn, matchOut, verbose)
+        for key in klist:
+            if dostats:
+                rec =  rmn.fstluk(key)
+            else:
+                rec =  rmn.fstprm(key)
+            if dovdatev: rec = set_vdate(rec)
+            if dolevel:  rec = set_level(rec)
+            if dotime:   rec = set_time(rec)
+            if doxg:     rec = set_xg(inFileId, rec)
+            if domin:    rec['min']  = float(rec['d'].min())
+            if domax:    rec['max']  = float(rec['d'].max())
+            if domean:   rec['mean'] = float(rec['d'].mean())
+            if dostd:    rec['std']  = float(rec['d'].std())
+            if dostats:
+                del(rec['d'])
+
+            print(out_format.format(**rec))
+    except:
+        logging.error('Unknown problem getting record info or printing formated string.\n')
+        raise
+    finally:
+        rmn.fstcloseall(inFileId)
+
+    
+if __name__ == "__main__":
+    logging.basicConfig(format='%(levelname)s: %(message)s', level=logging.INFO)
+    
+    default_format = '{nomvar}:{typvar}:{ip1}:{ip2}:{ip3}:{ni}:{nj}:{nk}:{etiket}:{vdateo}:{vdatev}:{deet}:{npas}:{time}:{level}:{grtyp}:{ig1}:{ig2}:{ig3}:{ig4}:{xg1234}:{datyp}:{nbits}'
+    stats_format_add = ':{mean}:{std}:{min}:{max}'
+    stats_format     = default_format + stats_format_add
+    #TODO: valid_keys desc
+    valid_keys = ('nomvar', 'typvar', 'ip1', 'ip2', 'ip3', 'ni', 'nj', 'nk',
+                  'etiket', 'dateo', 'datev', 'vdateo', 'vdatev',
+                  'deet', 'npas','grtyp', 'ig1', 'ig2', 'ig3', 'ig4',
+                  'datyp', 'nbits', 'level', 'levelval', 'levelunit',
+                  'time', 'timeval', 'timeunit', 'xg1234',
+                  'min', 'max', 'mean', 'std')
+    
+    # Command line arguments
+    desc="Print a list of selected records in RPNStd file(s) along with requested meta and stats."
+    usage = """
+    %(prog)s -i filename [options]"""
+    epilog="""
+    --* Options are excluding records matching the provided value(s).
+    ++* Options are selecting records matching the provided value(s).
+
+    The default selection critera for all keys is a 'wildcard',
+    i.e. all records are selected.
+
+    Accepted format:
+        Any python string.format() accepted string
+        e.g: '{keyname:format}'
+        warning: to print an actual '{' or '}' char
+                 you'll need to specify '{{' or '}}' respectively
+
+    Accepted keynames:
+        {}
+
+    Default formats:
+        basic: '{}'
+        stats: '{}'
+
+    -- Legacy mode for format --
+    Accepted keynames for format:
+        {}
+    """.replace('{','{{').replace('}','}}').replace('{{}}','{}')\
+       .format('{'+'}  {'.join(valid_keys)+'}', default_format, stats_format,
+               '%'+'%  %'.join(valid_keys)+'%')
+
+
+    parser = argparse.ArgumentParser(
+        description=desc, usage=usage, epilog=epilog,
+        prefix_chars='-+', formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("-i", "--input", dest="inputFile",
+                        nargs='*', type=str, default=[],
+                        help="Input RPN Std File name")
+
+    parser.add_argument("-f", "--format", dest="format",
+                        type=str, default=default_format,
+                        help="Output Format")
+    parser.add_argument("-k", "--addkeys", dest="addkeys",
+                        action="store_true",
+                        help="Change format to have key=value")
+    parser.add_argument("--stats", dest="dostats",
+                        action="store_true",
+                        help="Add Statistics to the base format")
+    
+    ## parser.add_option("-s","--sort",dest="sort_key",default=None,
+    ##                   help="Sort key")
+    ## parser.add_option("-u","--unique",dest="sort_unique",action="store_true",
+    ##                   help="Remove duplicate")
+    ## parser.add_option("-r","--reverse",dest="sort_reverse",action="store_true",
+    ##                   help="Reverse sorting order")
+
+    parser.add_argument("--champs", dest="champs",
+                        action="store_true",
+                        help="List accepted format keys")
+
+    parser.add_argument("++nomvar",  dest="f_nomvar",
+                        nargs='*', type=str, default=[],
+                        metavar='NOMVAR',
+                        help="Filter records by nomvar values")
+    parser.add_argument("++typvar",  dest="f_typvar",
+                        nargs='*', type=str, default=[],
+                        metavar='TYPVAR',
+                        help="Filter records by typvar values")
+    parser.add_argument("++etiket",  dest="f_etiket",
+                        nargs='*', type=str, default=[],
+                        metavar='ETIKET',
+                        help="Filter records by etiket values")
+
+    parser.add_argument("++ip1",  dest="f_ip1",
+                        nargs='*', type=int, default=[],
+                        metavar='IP1',
+                        help="Filter records by ip1 values")
+    parser.add_argument("++ip2",  dest="f_ip2",
+                        nargs='*', type=int, default=[],
+                        metavar='IP2',
+                        help="Filter records by ip2 values")
+    parser.add_argument("++ip3",  dest="f_ip3",
+                        nargs='*', type=int, default=[],
+                        metavar='IP3',
+                        help="Filter records by ip3 values")
+
+    parser.add_argument("++datev",  dest="f_datev",
+                        nargs='*', type=int, default=[],
+                        metavar='DATEV',
+                        help="Filter records by Valid date (CMC date Stamp)")
+    ## parser.add_argument("++vdatev", dest="f_vdatev",
+    ##                     nargs='*', type=str, default=[],
+    ##                     metavar='YYYYMMDD.hhmmss',
+    ##                     help="Filter records by Valid date (YYYYMMDD.hhmmss)")
+
+    parser.add_argument("--nomvar",  dest="e_nomvar",
+                        nargs='*', type=str, default=[],
+                        metavar='NOMVAR',
+                        help="Filter out records by nomvar values")
+    parser.add_argument("--typvar",  dest="e_typvar",
+                        nargs='*', type=str, default=[],
+                        metavar='TYPVAR',
+                        help="Filter out records by typvar values")
+    parser.add_argument("--etiket",  dest="e_etiket",
+                        nargs='*', type=str, default=[],
+                        metavar='ETIKET',
+                        help="Filter out records by etiket values")
+    
+    parser.add_argument("--ip1",  dest="e_ip1",
+                        nargs='*', type=int, default=[],
+                        metavar='IP1',
+                        help="Filter out records by ip1 values")
+    parser.add_argument("--ip2",  dest="e_ip2",
+                        nargs='*', type=int, default=[],
+                        metavar='IP2',
+                        help="Filter out records by ip2 values")
+    parser.add_argument("--ip3",  dest="e_ip3",
+                        nargs='*', type=int, default=[],
+                        metavar='IP3',
+                        help="Filter out records by ip3 values")
+    
+    parser.add_argument("--datev",  dest="e_datev",
+                        nargs='*', type=int, default=[],
+                        metavar='DATEV',
+                        help="Filter out records by Valid date (CMC date Stamp)")
+    ## parser.add_argument("--vdatev", dest="e_vdatev",
+    ##                     nargs='*', type=str, default=[],
+    ##                     metavar='YYYYMMDD.hhmmss',
+    ##                     help="Filter out records by Valid date (YYYYMMDD.hhmmss)")
+
+    args = parser.parse_args()
+        
+    if args.champs:
+        print('{'+'}:{'.join(valid_keys)+'}')
+        sys.exit(0)
+
+    for k in valid_keys:
+        args.format = args.format.replace('%'+k+'%', '{'+k+'}')
+
+    if args.dostats:
+        args.format += stats_format_add
+
+    if args.addkeys:
+        for k in valid_keys:
+            args.format = args.format.replace('{'+k+'}', k+'={'+k+'}') \
+                                     .replace('{'+k+':', k+'={'+k+':')
+        
+
+    if len(args.inputFile) == 0:
+        logging.error("You need to provide at least one file name [-i FILENAME]\n\n")
+        sys.exit(1)
+
+    keylist = ('nomvar', 'typvar', 'etiket', 'ip1', 'ip2', 'ip3', 'datev')
+    (matchIn, matchOut) = ({}, {})
+    for key in keylist:
+        try:
+            if key in ('nomvar', 'typvar', 'etiket'):
+                matchIn[key] = [x.strip().lower() for x in getattr(args,'f_'+key)]
+            else:
+                matchIn[key] = getattr(args,'f_'+key)
+        except:
+            matchIn[key] = []
+        try:
+            if key in ('nomvar', 'typvar', 'etiket'):
+                matchOut[key] = [x.strip().lower() for x in getattr(args,'e_'+key)]
+            else:
+                matchOut[key] = getattr(args,'e_'+key)
+        except:
+            matchOut[key] = []
+        ## if args.verbose > 1:
+        ##     print('Selecting {0:6s} in:{1:10s}, out:{2}'.format(key,str(matchIn[key]),str(matchOut[key])))
+
+    try:
+        print_list(args.inputFile, args.format, args.addkeys,  matchIn, matchOut)
+    except:
+        logging.warning('{}\n'.format(str(sys.exc_info()[1])))        
+        sys.exit(1)
+        
+# -*- Mode: C; tab-width: 4; indent-tabs-mode: nil -*-
+# vim: set expandtab ts=4 sw=4:
+# kate: space-indent on; indent-mode cstyle; indent-width 4; mixedindent off;

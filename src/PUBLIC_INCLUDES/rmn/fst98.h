@@ -134,6 +134,8 @@ int c_fstinl(int iun, int *ni, int *nj, int *nk, int datev, char *etiket,
 int c_fstinfx(const int handle, const int iun, int * const ni, int *const nj, int *const nk,
             const int datev, const char * const in_etiket,
             const int ip1, const int ip2, const int ip3, const char * const in_typvar, const char * const in_nomvar);
+int32_t c_fstlnk(const int32_t * const liste, const int32_t n);
+int32_t c_fstunl(void);
 int c_fstlir(void *field, int iun, int *ni, int *nj, int *nk,
             int datev, char *etiket,
             int ip1, int ip2, int ip3, char *typvar, char *nomvar);
