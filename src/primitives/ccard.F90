@@ -16,7 +16,9 @@
 ! License along with this library; if not, write to the
 ! Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 ! Boston, MA 02111-1307, USA.
- 
+
+!> \file
+
 #define NKLEMAX 1024
 
 
@@ -357,79 +359,70 @@ INTEGER FUNCTION qqqobm(arg, cltype)
 END
 
 
-!**S/P  QQQOENV - OBTENIR UN NOM DE CLEF OU UNE VALEUR D'UN ARGUMENT
-!                 A PARTIR D'UNE VARIABLE D'ENVIRONNEMENT CONTENANT LA
-!                 SEQUENCE D'APPEL COMPLETE
+!> Obtenir un nom de clef ou une valeur d'un argument a partir d'une variable d'environnement contenant la sequence d'appel complete
+!> \internal
+!> \return 1 if argp is a key name, 2 if argp is a value, 3 if argp is a is positional argument, 5 if the calling sequence is requested, 0 if done
+!> \author Mario Lepine
+!> \date February 2003
+integer function qqqoenv(argp, ccard_args, args_len)
+    implicit none
 
-INTEGER FUNCTION QQQOENV(ARGP,ccard_args,L)
-        IMPLICIT NONE
-        CHARACTER(len = 8192) :: ARGP, ccard_args
-        INTEGER :: L
+    !> Key name
+    character(len = 8192), intent(out) :: argp
+    !> Calling sequence
+    character(len = 8192), intent(in) :: ccard_args
+    !> Calling sequence length
+    integer, intent(in) :: args_len
 
-!AUTEUR          M. Lepine,  Fevrier 2003
+    integer, save :: pos
+    integer :: i, ic, indfin
+    logical, save :: debut = .true.
+    logical :: pudcle
+    character :: c, quotechar
+    character(len = 8192) :: arg
 
-!OBJET(QQQOENV)
-!  FONCTION QUI PERMET D'ALLER CHERCHER LES ARGUMENTS D'UNE ==ENCE
-!  D'APPEL A UN PROGRAMME ET D'EN EXTRAIRE LES NOMS DE CLEFS ET LES
-!  VALEURS A DONNER A CES CLEFS.
-!  LA FONCTION QQQOENV RETOURNE:
-!       - UNE VALEUR DE 1 SI ARG CONTIENT UN NOM DE CLEF
-!       - UNE VALEUR DE 2 SI ARG CONTIENT UNE VALEUR A DONNER A UNE CLEF
-!       - UNE VALEUR DE 3 SI ARG CONTIENT UN ARGUMENT POSITIONEL
-!       - UNE VALEUR DE 5 SI ON DEMANDE LA ==ENCE D'APPEL
-!       - UNE VALEUR DE 0 LORSQUE TOUT EST FINI
+    pudcle = .false.
 
-!ARGUMENT:
-!         ARGP    SORTIE     NOM DE CLEF OU VALEUR RETOURNE
-
-!*
-        Integer pos, i, ic, indfin
-        Logical debut, pudcle
-        character c, quotechar
-        character(len = 8192) :: arg
-        SAVE        pos,debut
-        DATA        debut, pudcle /.true., .false./
-
-        if (debut) then
-          pos = 1
-          debut = .false.
-        endif
+    if (debut) then
+        pos = 1
+        debut = .false.
+    endif
 
  100    continue
         i = 1
         arg = ' '
         argp = ' '
 
-        if (pos > L) then
+        if (pos > args_len) then
            qqqoenv = 0        ! termine, fin de la sequence d'appel
            return
         endif
 
         c = ccard_args(pos:pos)
         getarg: DO                    ! obtenir la prochaine cle, valeur
-          if ((pos > L) .or. (c == ' ').or.(c == ':')) EXIT getarg
+          if ((pos > args_len) .or. (c == ' ').or.(c == ':')) EXIT getarg
           if ((c /= '''') .and. (c /= '"')) then
             arg(i:i) = c
             pos = pos +1
             i = i + 1
-            if (pos <= L) c = ccard_args(pos:pos)
+            if (pos <= args_len) c = ccard_args(pos:pos)
           else
             quotechar = c
             pos = pos + 1
             c = ccard_args(pos:pos)
             quote: DO
                        if (c == quotechar) EXIT quote
-                  if (pos > L) then
+                  if (pos > args_len) then
                   print *,'CCARD, qqqoenv error: unmatched quote'
                   EXIT quote
                 endif
                 arg(i:i) = c
                  i = i + 1
                 pos = pos +1
-                if (pos <= L) c = ccard_args(pos:pos)
+                if (pos <= args_len) c = ccard_args(pos:pos)
             END DO quote
             pos = pos +1
-            if (pos <= L) c = ccard_args(pos:pos)
+            if (pos <= args_len) c = ccard_args(pos:pos)
           endif
         END DO getarg
 
@@ -454,13 +447,11 @@ INTEGER FUNCTION QQQOENV(ARGP,ccard_args,L)
         endif
         argp = arg(ic:indfin)
         if ((qqqoenv == 1) .and. (indfin == 2) .and. &
-     & ((arg(1:2) == '-h') .or. (arg(1:2) == '-H') .or. &
-     &  (arg(1:5) == '-help') .or. (arg(1:5) == '-HELP') )) then
+            ((arg(1:2) == '-h') .or. (arg(1:2) == '-H') .or. &
+             (arg(1:5) == '-help') .or. (arg(1:5) == '-HELP') )) then
           qqqoenv = 5                      ! sequence d'appel demande
         endif
         pos = pos + 1     ! positionnement au debut du prochain argument
-
-        return
 END FUNCTION
 
 
