@@ -5,8 +5,8 @@ Its main components are Standard RPN files and the EZ interpolator.
 
 
 ## Documentation
-  * [Full documentation accessible from the Internet](https://hpfx.collab.science.gc.ca/~sixf000/rmn/)
-  * [Full documentation accessible at ECCC](https://goc-dx-u3.science.gc.ca/~sixf000/rmn/)
+  * [Full documentation accessible from the Internet](https://hpfx.collab.science.gc.ca/~sixf000/doc/rmn/)
+  * [Full documentation accessible at ECCC](https://goc-dx-u3.science.gc.ca/~sixf000/doc/rmn/)
 
 ### Components
   * [Standard files](src/fst/README.md)
