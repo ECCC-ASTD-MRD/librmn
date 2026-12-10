@@ -260,12 +260,12 @@ done
 2020-12-23
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4, gpsc, gpscc2
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2, EC network (Linux_x86-64)
-; gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2
-; gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4, gpsc, gpscc2
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2, EC network (Linux_x86-64)
+- gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2
+- gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
 
 ## Notes
 
@@ -287,23 +287,23 @@ done
 2020-08-12
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4, gpsc, gpscc2
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2, EC network (Linux_x86-64)
-; gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2
-; gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
-; intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4, gpsc, gpscc2
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2, EC network (Linux_x86-64)
+- gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4, gpsc, gpscc2
+- gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
+- intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
 
 
 # 19.6.0-b2
 2020-07-20
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, EC network (Linux_x86-64)
-; gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4,
-; gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
-; intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.5.281 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, EC network (Linux_x86-64)
+- gnu-7.4.0 : ubuntu-18.04-amd64-64: ppp3,4,
+- gnu-7.5.0 : ubuntu-18.04-amd64-64: EC network (Linux_x86-64)
+- intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.5.281 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
 - The default compiler on XC50 changes from intel 19.0.3 to intel 19.0.5 to allow
   the use of "huge pages". Tests performed with GEM show a 10% improvement in
@@ -315,10 +315,10 @@ done
 2020-04-20
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, EC network (Linux_x86-64)
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3,4
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3,4, EC network (Linux_x86-64)
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
 ## Notes
 
@@ -330,13 +330,13 @@ done
 2019-10-25
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4, ppp2-bionic, EC network (Linux_x86-64)
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
-; intel-2016.1.156 : ubuntu-14.04: GPSC, ppp1, ppp2, EC network (Linux_x86-64)
-; intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
-; intel-2016.0.1.150 : sles-11-amd64-64-xc40: transfer nodes (Hare, Brooks)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4, ppp2-bionic, EC network (Linux_x86-64)
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-2016.1.156 : ubuntu-14.04: GPSC, ppp1, ppp2, EC network (Linux_x86-64)
+- intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2016.0.1.150 : sles-11-amd64-64-xc40: transfer nodes (Hare, Brooks)
 
 ## Notes
 
@@ -348,10 +348,10 @@ done
 Defective!
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
 ## Notes
 
@@ -362,10 +362,10 @@ Defective!
 2019-10-15
 
 ## Supported platforms and compilers
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp3, 4
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
 ## Notes
 
@@ -383,14 +383,14 @@ Defective!
 2019-09-24
 
 ## Supported platforms and compilers
-; intel-2016.1.156 : ubuntu-14.04: GPSC, ppp1, ppp2, EC network (Linux_x86-64)
-; intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
-; intel-2016.0.1.150 : sles-11-amd64-64-xc40: transfer nodes (Hare, Brooks)
-; intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp2-bionic, ppp3, 4
-; intel-19.0.3.199 : ubuntu-18.04: EC network (Linux_x86-64)
-; intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
-; intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
-; intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
+- intel-2016.1.156 : ubuntu-14.04: GPSC, ppp1, ppp2, EC network (Linux_x86-64)
+- intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2016.0.1.150 : sles-11-amd64-64-xc40: transfer nodes (Hare, Brooks)
+- intel-19.0.3.199 : ubuntu-18.04-amd64-64: ppp2-bionic, ppp3, 4
+- intel-19.0.3.199 : ubuntu-18.04: EC network (Linux_x86-64)
+- intel-19.0.3.199 : ubuntu-18.04-skylake-64: ppp3, 4
+- intel-19.0.3.199 : sles-15-skylake-64-xc50: daley, banting
+- intel-19.0.3.199 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
 ## Notes
 
@@ -409,9 +409,9 @@ Defective!
 2019-05
 
 ## Supported platforms and compilers
-; intel-2016.1.156 : ubuntu-14: gpsc, ppp1, ppp2 (Linux_x86-64), réseau EC (Stations de travail)
-; intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
-; intel-2019.0.3.199 : réseau EC (Stations de travail Ubuntu-18), ppp2-bionic (Linux_x86-64), hpcr1-in, hpcr-2-in (Skylake)
+- intel-2016.1.156 : ubuntu-14: gpsc, ppp1, ppp2 (Linux_x86-64), réseau EC (Stations de travail)
+- intel-2016.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2019.0.3.199 : réseau EC (Stations de travail Ubuntu-18), ppp2-bionic (Linux_x86-64), hpcr1-in, hpcr-2-in (Skylake)
 
 ## Notes
 
@@ -432,8 +432,8 @@ Defective!
 2017-02
 
 ## Supported platforms and compilers
-; intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
-; intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
+- intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
 
 ## Notes
 
@@ -444,8 +444,8 @@ Defective!
 2017-01-20
 
 ## Supported platforms and compilers
-; intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
-; intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
+- intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
 
 ## Notes
 
@@ -463,8 +463,8 @@ Defective!
 2016-12-13
 
 ## Supported platforms and compilers
-; intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
-; intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
+- intel-2016.1.156 : ubuntu-14: GPSC, ppp1, ppp2 (Linux_x86-64)
+- intel/16.0.1.150 : sles-11-haswell-64-xc40 / sles-11-broadwell-64-xc40: Hare, Brooks
 
 ## Notes
 
@@ -502,9 +502,9 @@ Defective!
 2015-03-09
 
 ## Supported platforms and compilers
-; intel13sp1u2, pgi1401 : ubuntu-10: Joule (AMD Opteron processor 6134) ubuntu-14: Einstein (Intel Xeon CPU E5-2660 v2)
-; intel13sp1u2 : ubuntu-12: Mez (Intel Xeon CPU E5-2650 v2)
-; pgi1401 : ubuntu-12: Turing (AMD Opteron processor 6174)
+- intel13sp1u2, pgi1401 : ubuntu-10: Joule (AMD Opteron processor 6134) ubuntu-14: Einstein (Intel Xeon CPU E5-2660 v2)
+- intel13sp1u2 : ubuntu-12: Mez (Intel Xeon CPU E5-2650 v2)
+- pgi1401 : ubuntu-12: Turing (AMD Opteron processor 6174)
 
 ## Notes
 
@@ -519,8 +519,8 @@ Defective!
 2014-10
 
 ## Supported platforms and compilers
-; pgi1401
-; intel13sp1u2
+- pgi1401
+- intel13sp1u2
 
 ## Notes
 
@@ -539,9 +539,9 @@ Defective!
 2014-02-28
 
 ## Supported platforms and compilers
-; pgi9xx
-; pgi1401
-; intel13sp1
+- pgi9xx
+- pgi1401
+- intel13sp1
 
 ## Notes
 
@@ -554,7 +554,7 @@ Defective!
 2012-04-17
 
 ## Supported platforms and compilers
-; pgi9xx
+- pgi9xx
 
 ## Notes
 
