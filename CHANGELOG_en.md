@@ -305,6 +305,8 @@ done
 - intel-19.0.5.281 : sles-15-skylake-64-xc50: daley, banting
 - intel-19.0.5.281 : sles-15-amd64-64-xc50: transfer nodes (daley, banting)
 
+## Notes
+
 - The default compiler on XC50 changes from intel 19.0.3 to intel 19.0.5 to allow
   the use of "huge pages". Tests performed with GEM show a 10% improvement in
   execution times with 16M pages, a significant gain, and the results validate bit by bit.
