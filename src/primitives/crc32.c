@@ -1,21 +1,19 @@
 /* crc32.c -- compute the CRC-32 of a data stream
  * Copyright (C) 1995-2002 Mark Adler
- * For conditions of distribution and use, see copyright notice in zlib.h 
+ * For conditions of distribution and use, see copyright notice in zlib.h
+ *
+ * Modified from it's original version by ECCC
  */
 
 /* @(#) $Id: crc32.c 284 2005-11-29 16:37:31Z armnlib $ */
 
-#define ZEXPORT
-#define local static
-#define uLong unsigned int
-#define uInt unsigned int
-#define Bytef unsigned char
-#define Z_NULL 0
+#include <stddef.h>
+#include <stdint.h>
 
 /* ========================================================================
  * Table of CRC-32's of all single-byte values (made by make_crc_table)
  */
-local const uInt crc_table[256] = {
+static const uint32_t crc_table[256] = {
   0x00000000, 0x77073096, 0xee0e612c, 0x990951ba, 0x076dc419,
   0x706af48f, 0xe963a535, 0x9e6495a3, 0x0edb8832, 0x79dcb8a4,
   0xe0d5e91e, 0x97d2d988, 0x09b64c2b, 0x7eb17cbd, 0xe7b82d07,
@@ -77,9 +75,9 @@ local const uInt crc_table[256] = {
 #define DO8(buf)  DO4(buf); DO4(buf);
 
 /* ========================================================================= */
-local uLong ZEXPORT crc32(uLong crc, const Bytef* buf, uInt len)
+static uint32_t crc32(uint32_t crc, const uint8_t* buf, uint32_t len)
 {
-    if (buf == Z_NULL) return 0L;
+    if (buf == NULL) return 0L;
     crc = crc ^ 0xffffffffL;
     while (len >= 8)
     {
@@ -91,15 +89,15 @@ local uLong ZEXPORT crc32(uLong crc, const Bytef* buf, uInt len)
     } while (--len);
     return crc ^ 0xffffffffL;
 }
-uLong f_crc32(uLong *crc, const Bytef *buf, uInt *len)
+uint32_t f_crc32(uint32_t *crc, const uint8_t *buf, uint32_t *len)
 {
     return crc32(*crc, buf, *len);
 }
-uLong f_crc32_(uLong *crc, const Bytef *buf, uInt *len)
+uint32_t f_crc32_(uint32_t *crc, const uint8_t *buf, uint32_t *len)
 {
     return crc32(*crc, buf, *len);
 }
-uLong f_crc32__(uLong *crc, const Bytef *buf, uInt *len)
+uint32_t f_crc32__(uint32_t *crc, const uint8_t *buf, uint32_t *len)
 {
     return crc32(*crc, buf, *len);
 }
