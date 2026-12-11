@@ -4,9 +4,9 @@ Librmn change log
 
 # 20.1.0
 
-## Breaks in backward compatibility
+## Deprecated
 
-- The following functions have been deleted because of licence incompatibility.
+- The following functions have been deprecated.
   Functions from [fftw library](https://www.fftw.org/) should be used instead.
   - FFT91A
   - ffft_m4
