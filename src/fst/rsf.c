@@ -962,15 +962,23 @@ RSF_record *RSF_New_record(
     rec->max_data  = max_data;                          // max data payload for this record
     rec->data_size = 0;                                 // no data in record yet
     rec->data = (void *)  ((char*)record_content + sizeof(start_of_record) + sizeof(uint32_t) *  rec_meta);                    // points to data payload
+
+    // Initialize start_of_record
     start_of_record * const sor = (start_of_record *) record_content;
     rec->sor = sor;
-    sor->zr = ZR_SOR; sor->rt = rec->rec_type; sor->rlm = rec_meta; sor->rlmd = dir_meta; sor->dul = 0;
-    RSF_64_to_32(sor->rl, record_size); // provisional sor, assuming full record
+    *sor = SOR; // default values
+    sor->rt = rec->rec_type;
+    sor->rlm = rec_meta;
+    sor->rlmd = dir_meta;
+    RSF_64_to_32(sor->rl, record_size); // provisional record size, assuming full record
 
+    // Initialize end_of_record
     end_of_record * const eor = (end_of_record *) ((char*)record_content + record_size - sizeof(end_of_record));
     rec->eor  = eor;
-    eor->zr = ZR_EOR; eor->rt = sor->rt; eor->rlm = rec_meta;
-    RSF_64_to_32(eor->rl, record_size); // provisional eor, assuming full record
+    *eor = EOR; // default values
+    eor->rt = sor->rt;
+    eor->rlm = rec_meta;
+    RSF_64_to_32(eor->rl, record_size); // provisional record size, assuming full record
 
     // rec-> rsz already set, > 0 if allocated by RSF_New_record, < 0 otherwise
 
