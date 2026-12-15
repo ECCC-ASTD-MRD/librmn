@@ -208,7 +208,7 @@ typedef struct {
     .level = 0,                                                     \
     .data_type = 1,                                                 \
     .siz = 1,                                                       \
-    .nijk = 0,                                                      \
+    .nijk = 1,                                                      \
                                                                     \
     .deet = 1,                                                      \
     .npas = 1,                                                      \
@@ -326,7 +326,7 @@ int32_t fst24_record_validate_default_record(const fst_record* fortran_record, c
     type, bind(C) :: fst_record_fields
         integer(C_INT32_T) :: dateo = 0, datev = 0, dateo_stamp = 0
         integer(C_INT32_T) :: level = 0
-        integer(C_INT32_T) :: data_type = 1, siz = 1, nijk = 0
+        integer(C_INT32_T) :: data_type = 1, siz = 1, nijk = 1
         integer(C_INT32_T) :: deet = 1, npas = 1
         integer(C_INT32_T) :: ip1 = 1, ip2 = 1, ip3 = 1, decoded_ip = 0
         integer(C_INT32_T) :: grid_info = 0, ig1234 = 0
