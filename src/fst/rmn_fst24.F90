@@ -601,20 +601,20 @@ contains
     !> \copybrief fst24_print_summary
     !> All optional parameters are booleans determining whether we print the corresponding field.
     subroutine fst24_file_print_summary(this,                                                                       &
-            dateo, datev, dateo_stamp, level, data_type, siz, nijk,                                                  &
-            deet, npas, ip1, ip2, ip3, decoded_ip, grid_info, ig1234, typvar, nomvar, etiket, metadata, string)
+            dateo, datev, dateo_stamp, level, data_type, siz, nijk,                                                 &
+            deet, npas, ip1, ip2, ip3, decoded_ip, grid_info, ig1234, typvar, nomvar, etiket, metadata, in_fields)
         implicit none
         class(fst_file), intent(in) :: this
         logical, intent(in), optional :: dateo, datev, dateo_stamp, level, data_type, siz, nijk
         logical, intent(in), optional :: deet, npas, ip1, ip2, ip3, decoded_ip, grid_info, ig1234
         logical, intent(in), optional :: typvar, nomvar, etiket, metadata
-        character(len=*), intent(in), optional :: string
+        type(fst_record_fields), intent(in), target, optional :: in_fields
 
         type(fst_record_fields), target :: fields
         integer(C_INT32_T) :: c_status
 
-        if (present(string)) then
-            fields = fst24_make_fields_from_string(string)
+        if (present(in_fields)) then
+            fields = in_fields
         else
             fields = fst24_make_fields(dateo=dateo, datev=datev, dateo_stamp=dateo_stamp, level=level,                &
                                    data_type=data_type, siz=siz, nijk=nijk, deet=deet, npas=npas, ip1=ip1, ip2=ip2, ip3=ip3, &

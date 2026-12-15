@@ -14,7 +14,7 @@ module rmn_fst24_record
 #include "fst24_record.hf"
 
     public :: fst_record_fields, fst_record_c
-    public :: fst24_is_default_record_valid, fst24_make_fields, fst24_make_fields_from_string
+    public :: fst24_is_default_record_valid, fst24_make_fields
 
     integer(C_INT32_T), parameter, public :: FST_META_ALL            = 255
     integer(C_INT32_T), parameter, public :: FST_META_TIME           = 1
@@ -590,118 +590,5 @@ contains
             if (metadata) fields % metadata = 1
         end if
     end function fst24_make_fields
-
-    function fst24_make_fields_from_string(string) result(fields)
-        implicit none
-        type(fst_record_fields) :: fields
-        character(len=*)        :: string
-
-        ! Uppercase a copy of the string so token matching is case-insensitive.
-        ! Tokens are matched as substrings, so both '+' and space separators work.
-        character(len=len(string)) :: upstr
-        integer :: i
-
-        do i = 1, len(string)
-            if (iachar(string(i:i)) >= iachar('a') .and. iachar(string(i:i)) <= iachar('z')) then
-                upstr(i:i) = achar(iachar(string(i:i)) - 32)
-            else
-                upstr(i:i) = string(i:i)
-            end if
-        end do
-
-        ! Convenience macro: FULL shows everything interesting (NINJNK+DATEV+IPALL+GRIDINFO).
-        ! All three IPs stay on (deviation from 20.0, whose FULL suppressed IP2/IP3).
-        if (index(upstr,'FULL') > 0) then
-            fields % nijk = 1
-            fields % datev = 1
-            fields % decoded_ip = 1
-            fields % grid_info = 1
-        end if
-
-        ! ON tokens (columns that are off in the base state)
-        if (index(upstr,'NINJNK') > 0) then
-            fields % nijk = 1
-        end if
-
-        if (index(upstr,'DATEO') > 0) then
-            fields % dateo = 1
-        end if
-
-        if (index(upstr,'DATESTAMPO') > 0) then
-            fields % dateo_stamp = 1
-        end if
-
-        if (index(upstr,'DATEV') > 0) then
-            fields % datev = 1
-        end if
-
-        if (index(upstr,'LEVEL') > 0) then
-            fields % level = 1
-        end if
-
-        if (index(upstr,'DECODE') > 0 .or. index(upstr,'IPALL') > 0) then
-            fields % decoded_ip = 1
-        end if
-
-        if (index(upstr,'GRID') > 0 .or. index(upstr,'GRIDINFO') > 0) then
-            fields % grid_info = 1
-        end if
-
-        if (index(upstr,'IG1234') > 0) then
-            fields % ig1234 = 1
-        end if
-
-        if (index(upstr,'META') > 0) then
-            fields % metadata = 1
-        end if
-
-        ! OFF tokens (columns that are on in the base state)
-        if (index(upstr,'NONOMVAR') > 0 .or. index(upstr,'NONOMV') > 0) then
-            fields % nomvar = 0
-        end if
-
-        if (index(upstr,'NOTYPVAR') > 0 .or. index(upstr,'NOTYPV') > 0) then
-            fields % typvar = 0
-        end if
-
-        if (index(upstr,'NOETIKET') > 0 .or. index(upstr,'NOETIQ') > 0) then
-            fields % etiket = 0
-        end if
-
-        if (index(upstr,'NOIP1') > 0) then
-            fields % ip1 = 0
-        end if
-
-        if (index(upstr,'NOIP2') > 0 .or. index(upstr,'NOIP23') > 0) then
-            fields % ip2 = 0
-        end if
-
-        if (index(upstr,'NOIP3') > 0 .or. index(upstr,'NOIP23') > 0) then
-            fields % ip3 = 0
-        end if
-
-        if (index(upstr,'NOIPS') > 0) then
-            fields % ip1 = 0
-            fields % ip2 = 0
-            fields % ip3 = 0
-        end if
-
-        if (index(upstr,'NODEET') > 0) then
-            fields % deet = 0
-        end if
-
-        if (index(upstr,'NONPAS') > 0) then
-            fields % npas = 0
-        end if
-
-        if (index(upstr,'NODATYP') > 0 .or. index(upstr,'NODTY') > 0) then
-            fields % data_type = 0
-        end if
-
-        if (index(upstr,'NOSIZ') > 0) then
-            fields % siz = 0
-        end if
-
-    end function fst24_make_fields_from_string
 
 end module rmn_fst24_record
