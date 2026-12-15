@@ -1587,7 +1587,7 @@ int32_t RSF_Delete_record(
         // Change the directory on disk
         const uint32_t index = key64_to_index(key);
         fp->vdir[index]->meta[0] = rsf_make_meta0(record_class, RT_DEL);
-        const uint32_t entry_offset = RSF_32_to_64(fp->vdir[index]->entry_offset);
+        const uint64_t entry_offset = RSF_32_to_64(fp->vdir[index]->entry_offset);
         if (entry_offset > 0) {
             lseek(fp->fd, entry_offset, SEEK_SET);
             write(fp->fd, fp->vdir[index], sizeof(vdir_entry) + sizeof(uint32_t));
