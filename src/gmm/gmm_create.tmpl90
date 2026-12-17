@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2003-2026 ECCC
+
 integer function FNCNAME(gmm_create)(iname, p, field_meta, flags_arg)
     use, intrinsic :: iso_c_binding
     use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan

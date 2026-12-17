@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2024-2026 ECCC
+
 //! \author  M. Valin,   Recherche en Prevision Numerique
 //! \date 2024
 //! \file sparse_concat.c

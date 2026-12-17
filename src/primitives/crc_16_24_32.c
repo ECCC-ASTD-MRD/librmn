@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2014-2026 ECCC
+
 #include <stdlib.h>
 #include <stdint.h>
 

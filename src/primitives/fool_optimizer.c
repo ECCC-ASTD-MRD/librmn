@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2010-2026 ECCC
+
 /*
  * Subroutine used to trick compiler optimizer to avoid some 
  * specific optimizer bugs

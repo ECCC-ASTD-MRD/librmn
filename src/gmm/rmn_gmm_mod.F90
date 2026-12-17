@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2022-2026 ECCC
+
 module rmn_gmm
     use, intrinsic :: iso_c_binding
     use iso_fortran_env, only : int32, int64, real32, real64

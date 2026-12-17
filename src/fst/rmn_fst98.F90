@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
+
 ! to use in Fortran code
 !  - the fstdxxx and c_fstdxxx interfaces
 !  - the fstd98 user defined type and associated type bound procedures

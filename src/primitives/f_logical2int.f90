@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2009-2026 ECCC
+
 !>  handler function call in C to store/retreive fortran logical
 subroutine f_logical2int(dest, src, n)
     implicit none

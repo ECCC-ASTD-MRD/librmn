@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2013-2026 ECCC
+
 /**
  * \file crc24_.h
  * Functions and types for CRC checks.

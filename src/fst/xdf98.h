@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 1998-2026 ECCC
+
 #ifndef XDF98_C
 #define XDF98_C
 

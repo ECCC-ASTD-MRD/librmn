@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2002-2026 ECCC
+
 !!!s/r Interp1D_FindPos Interfaces
 !
 !AUTHOR

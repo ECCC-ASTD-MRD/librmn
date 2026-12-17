@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2023-2026 ECCC
+
 #ifndef RMN_BURP98_F_H__
 #define RMN_BURP98_F_H__
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 1998-2026 ECCC
+
 //! @file qstdir.h XDF constants and data structures
 
 #ifndef QSTDDIR_H

@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2003-2026 ECCC
+
 !!!file Interp1D_Arguments_X - The arguments are common to all interpolaton and
 !                              extrapolation functions in the 1-D package, except
 !                              for Interp1D_FindPos

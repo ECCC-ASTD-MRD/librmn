@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2003-2026 ECCC
+
 !!!s/r Extrap1D_Surface - extrapolation:  accounts for the physics of the Earth's
 !                                         surface
 ! subroutine Extrap1D_Surface_X  &

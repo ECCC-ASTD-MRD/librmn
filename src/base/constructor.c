@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2026-2026 ECCC
+
 #include <stdlib.h>
 #include <App.h>
 __attribute__ ((constructor)) int32_t RMN_Init()

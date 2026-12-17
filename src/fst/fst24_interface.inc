@@ -1,3 +1,5 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
 
 interface
     ! FST record functions
@@ -17,7 +19,7 @@ interface
         type(C_PTR), intent(in), value :: record_c
         integer(C_INT32_T) :: status
     end function fst24_record_free_c
-    
+
     function fst24_validate_default_record(fortran_record, fortran_size) result(status) bind(C, name = 'fst24_validate_default_record')
         import :: C_PTR, C_INT32_T, C_SIZE_T
         implicit none
@@ -54,7 +56,7 @@ interface
         type(C_PTR), intent(in), value :: a, b
         integer(C_INT32_T) :: status
     end function fst24_record_is_same_c
-    
+
     pure function fst24_record_is_descriptor_c(a) result(status) bind(C, name = 'fst24_record_is_descriptor')
         import :: C_PTR, C_INT32_T
         implicit none

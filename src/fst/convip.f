@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 1996-2026 ECCC
+
       SUBROUTINE CONVIP( ip, p, kind, mode, string, flag )
           use rmn_common
       implicit none

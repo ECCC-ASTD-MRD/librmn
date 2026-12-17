@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2023-2026 ECCC
+
 #ifndef FST_RSF_INTERNAL_H__
 #define FST_RSF_INTERNAL_H__
 

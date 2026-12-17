@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2001-2026 ECCC
+
 !> Return pressure given a unit number and a list of fstkeys of the RPN standard file
 integer function hyb2pres(iun, fstkeys, NK, NI, NJ, PX, logPX_L)
     use app

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 1998-2026 ECCC
+
 /*! @file xdf98.c
     @brief EXtensible Directory File: a data bank system software
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2024-2026 ECCC
+
 #ifndef PRIMITIVES_FNOM_INTERNAL_H__
 #define PRIMITIVES_FNOM_INTERNAL_H__
 

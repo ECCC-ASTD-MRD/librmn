@@ -1,3 +1,5 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
 
 integer function gnthread()
     use app

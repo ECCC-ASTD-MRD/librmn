@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2022-2026 ECCC
+
 //! \file
 //! Implementation of the FSTD98 interface to RSF files
 

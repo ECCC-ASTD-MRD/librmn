@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2014-2026 ECCC
+
 INTEGER, PARAMETER :: RTLD_LAZY=1, RTLD_NOW=2, RTLD_GLOBAL=256, RTLD_LOCAL=0
 !
 INTERFACE ! All we need is interfaces for the prototypes in <dlfcn.h>

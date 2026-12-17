@@ -1,18 +1,8 @@
-! Copyright (C) 2021  Environnement et Changement climatique Canada
-!
-! This is free software; you can redistribute it and/or
-! modify it under the terms of the GNU Lesser General Public
-! License as published by the Free Software Foundation,
-! version 2.1 of the License.
-!
-! This software is distributed in the hope that it will be useful,
-! but WITHOUT ANY WARRANTY; without even the implied warranty of
-! MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-! Lesser General Public License for more details.
-!
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2021-2026 ECCC
+
 ! Author:
 !     M. Valin,   Recherche en Prevision Numerique, 2021
-!
 module f_c_strings_mod
     use ISO_C_BINDING
     use rmn_libc

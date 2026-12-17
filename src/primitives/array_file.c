@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 1991-2026 ECCC
+
 #include <rmn/rpnmacros.h>
 #include <stdlib.h>
 #include <string.h>

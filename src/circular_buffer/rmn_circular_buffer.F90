@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2024-2026 ECCC
+
 !> \file
 !> \brief circular buffer Fortran module (object oriented)
 module rmn_circular_buffer_module

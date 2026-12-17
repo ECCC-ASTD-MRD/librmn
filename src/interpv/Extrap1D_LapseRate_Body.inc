@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2002-2026 ECCC
+
 !!!s/r Extrap1D_LapseRate - Extrapolate, based on lapse rates
 !subroutine Extrap1D_LapseRate_X  &
 !subroutine Extrap1D_LapseRate_X8 &

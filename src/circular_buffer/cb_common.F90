@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2024-2026 ECCC
+
 module cb_common_module
   use iso_c_binding
   implicit none

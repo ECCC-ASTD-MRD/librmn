@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2014-2026 ECCC
+
 integer function f_iargc() bind(C, name = 'iargc')
     implicit none
     f_iargc = command_argument_count()

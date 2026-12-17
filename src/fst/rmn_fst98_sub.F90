@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
+
 ! this file contains several submodules and could possibly be split into several files
 ! the F2C_CHAR and F2C_TRIM macros might be needed in more thatn 1 file
 !

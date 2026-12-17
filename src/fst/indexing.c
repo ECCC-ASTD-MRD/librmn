@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2025-2026 ECCC
+
 #include "indexing.h"
 #include "App.h"
 #include "App_Timer.h"

@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 1975-2026 ECCC
+
 subroutine ibicubic_int4(izo, ni, nj, step, ajus_x, ajus_y)
     use iso_fortran_env, only: int32, real64
 

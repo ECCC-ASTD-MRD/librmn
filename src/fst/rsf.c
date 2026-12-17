@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2021-2026 ECCC
+
 //! \file
 //! RSF file format main implementation
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# SPDX-License-Identifier: LGPL-2.1-only
+# Copyright (C) 2024-2026 ECCC
+
 function get_signature() {
    function_name=${1}
    file_name=${2}

@@ -1,3 +1,5 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2024-2026 ECCC
 
 module rmn_fst_common
     use rmn_common

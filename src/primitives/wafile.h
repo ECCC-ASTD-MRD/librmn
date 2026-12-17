@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 1995-2026 ECCC
+
 #define MAX_NAME     256
 #define MAXPAGES      10
 

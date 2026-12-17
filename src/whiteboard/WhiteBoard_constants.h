@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: LGPL-2.1-only */
+/* Copyright (C) 2007-2026 ECCC */
+
 /*! @file WhiteBoard_constants.h Constant defintion for WhiteBoard.
  * Since this file is meant to be included from C or Fortran, all comments must
  * be declared with the old C syntax.

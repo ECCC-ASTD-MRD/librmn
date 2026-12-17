@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2002-2026 ECCC
+
 !!!mod Interp1D_Constants - Constants for 1-D interpolation package
 module Interp1D_Constants
 !

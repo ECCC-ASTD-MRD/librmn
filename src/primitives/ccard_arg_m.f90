@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 1991-2026 ECCC
+
 function ccard_arg_m(nom, ord) result(value)
     character(len = *), intent(in) :: nom
     integer, intent(in) :: ord

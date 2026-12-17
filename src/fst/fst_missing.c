@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2014-2026 ECCC
+
 /*
  * This is a set of routines used to manage the "missing data" feature of the standard file package.
  * These routines can also be used by other packages, provided that the datatype indicator

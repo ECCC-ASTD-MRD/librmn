@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2007-2026 ECCC
+
 type :: whiteboard
     sequence
     integer(kind = 8) :: wb = 0 ! initialize to default whiteboard

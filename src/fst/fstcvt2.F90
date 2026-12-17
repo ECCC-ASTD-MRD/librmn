@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 1989-2026 ECCC
+
 !> Convert between hollerith and character
 integer function fstcvt2( nom, typ, etik, grtp, cnom, ctyp, cetik, cgrtp, holacar)
     implicit none

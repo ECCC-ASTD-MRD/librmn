@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2025-2026 ECCC
+
 !> \file msg.inc
 !> Interfaces for msg functions. This file should stay private, the preferred method to access these
 !> functions is through the corresponding module

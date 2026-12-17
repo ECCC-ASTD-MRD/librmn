@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2016-2026 ECCC
+
 static int value = 1;
 static unsigned char *endian = (unsigned char *)&value;
 

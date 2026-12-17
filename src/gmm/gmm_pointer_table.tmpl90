@@ -1,7 +1,10 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2003-2026 ECCC
+
 integer function FNCNAME(gmm_add_table_entry)(p, key)
     use iso_fortran_env, only : int64
     use app
-    
+
     implicit none
 
 #if DIM == 1

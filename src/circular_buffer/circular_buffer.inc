@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2024-2026 ECCC
+
 type :: cb_stats
     integer(C_INT64_T) :: num_reads            = 0
     integer(C_INT64_T) :: num_unique_reads     = 0

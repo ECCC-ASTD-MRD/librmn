@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2026-2026 ECCC
+
 //! \file fst24_backend_xdf.c
 //! XDF-specific implementation of the fst24 file API.
 //!

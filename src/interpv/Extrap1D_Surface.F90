@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2003-2026 ECCC
+
 !!!s/r Extrap1D_Surface Interfaces
 !
 !AUTHOR

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2007-2026 ECCC
+
 /* M.valin 2007 */
 #include <stdint.h>
 

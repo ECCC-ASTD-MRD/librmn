@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2004-2026 ECCC
+
 #ifndef ARMN_COMPRESS_32_H
 #define ARMN_COMPRESS_32_H
 

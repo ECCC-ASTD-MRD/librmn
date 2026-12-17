@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (C) 2022-2026 ECCC
+
 #include <rmn/ftnStrLen.h>
 
 //! Find the actual length of a Fortran string without the trailling blank padding

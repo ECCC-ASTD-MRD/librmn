@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
+
 module whiteboard_mod
   use ISO_C_BINDING
   use ISO_FORTRAN_ENV

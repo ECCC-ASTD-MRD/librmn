@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2008-2026 ECCC
+
 !!!s/r Extrap1D_Fixed - Extrapolate, to a fixed (selectable) value
 !subroutine Extrap1D_Fixed_X  &
 !subroutine Extrap1D_Fixed_X8 &

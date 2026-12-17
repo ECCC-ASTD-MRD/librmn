@@ -1,3 +1,6 @@
+! SPDX-License-Identifier: LGPL-2.1-only
+! Copyright (C) 2023-2026 ECCC
+
 !> \file rmn_fst24_record.F90
 !> Encapsulation of FST record information into a derived type
 
