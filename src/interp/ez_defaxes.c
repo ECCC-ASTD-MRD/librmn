@@ -34,6 +34,9 @@ void c_ezdefaxes(const int32_t gdid, const float * const ax, const float * const
     c_gdkey2rowcol(gdid, &gdrow_id, &gdcol_id);
 
     _Grille *gr = &Grille[gdrow_id][gdcol_id];
+    // The grid was already defined with the same axes
+    if (gr->flags & AX) return;
+
     switch (gr->grtyp[0]) {
         case '#':
         case 'Z':
