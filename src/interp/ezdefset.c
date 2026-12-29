@@ -106,7 +106,7 @@ int32_t c_ezdefset(int32_t gdout, int32_t gdin) {
          found = i;
          iset_gdin = gdin;
          iset_gdout = gdout;
-         Grille[gdrow_out][gdcol_out].idx_last_gdin = Grille[gdrow_out][gdcol_out].gset[i].gdin;
+         Grille[gdrow_out][gdcol_out].idx_last_gdin = i;
          return 1;
       }
       else
@@ -194,7 +194,7 @@ void reallocate_gridset_table(int gdid) {
             if (newTable[newIndex].gdin == -1) {
                 memcpy(&(newTable[newIndex]), &(gr->gset[i]), sizeof(_gridset));
             } else {
-                newIndex++;
+                newIndex = (newIndex + 1) % newChunkSize;
                 inserted = -1;
                 /** && curIndex != (newIndex-1)) (a reverifier-- Yves-20120228)**/
                 while (inserted == -1) {
