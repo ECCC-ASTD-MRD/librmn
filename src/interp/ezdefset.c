@@ -39,7 +39,7 @@ int32_t c_ezdefset(int32_t gdout, int32_t gdin) {
   /* d'abord trouver si l'ensemble est deja defini */
 
    int32_t i;
-   int32_t gdrow_in, gdrow_out, gdcol_in, gdcol_out, npts, cur_gdin;
+   int32_t gdrow_in, gdrow_out, gdcol_in, gdcol_out, cur_gdin;
    int idx_gdin;
    static int32_t found = -1;
    int32_t nsets = 0;
@@ -128,9 +128,7 @@ int32_t c_ezdefset(int32_t gdout, int32_t gdin) {
    cur_gdin = gdin;
    gr->n_gdin++;
 
-   npts = gr->ni * gr->nj;
-   gr->gset[i].x = malloc (sizeof(float)*npts);
-   gr->gset[i].y = malloc (sizeof(float)*npts);
+   /* x and y are allocated by ez_calcxy */
    gr->gset[i].use_sincos_cache = 0;
 
    if (gr->n_gdin >= (primes[gr->log_chunk_gdin]/2))
