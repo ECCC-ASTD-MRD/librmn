@@ -44,7 +44,7 @@ int32_t c_gduvfwd_orig(int32_t gdid,  float *uugdout, float *vvgdout, float *uul
         case 'E':
             lat_true = (float *)(malloc(npts * sizeof(float)));
             lon_true = (float *)(malloc(npts * sizeof(float)));
-            f77name(ez_gfxyfll)(lon_true, lat_true, lonin, latin, &ni,
+            f77name(ez_gfxyfll)(lonin, latin, lon_true, lat_true, &ni,
                                 &Grille[gdrow_id][gdcol_id].fst.xg[XLAT1], &Grille[gdrow_id][gdcol_id].fst.xg[XLON1],
                                 &Grille[gdrow_id][gdcol_id].fst.xg[XLAT2], &Grille[gdrow_id][gdcol_id].fst.xg[XLON2]);
 
