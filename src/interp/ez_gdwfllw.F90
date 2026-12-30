@@ -37,9 +37,10 @@ subroutine ez_gdwfllw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
     integer :: i, j
     real :: psi, u, v
     real :: xg1, xg2, xg3, xg4
-    real :: x1(2 * li * lj), y1(2 * li * lj), lat(2 * li * lj)
+    real, allocatable :: x1(:), y1(:), lat(:)
 
     if (grtyp .eq. '!') then
+        allocate(x1(2 * li * lj), y1(2 * li * lj), lat(2 * li * lj))
         call ez_lamb_gdwfllw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4, x1, y1, lat)
     endif
 

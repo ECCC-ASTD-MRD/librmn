@@ -39,7 +39,7 @@ subroutine ez_llwfgdw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
     real xg1, xg2, xg3, xg4
     integer i, j
     real spd0, dir0
-    real x1(2 * li * lj), y1(2 * li * lj), lat(2 * li * lj)
+    real, allocatable :: x1(:), y1(:), lat(:)
 
 !  les #define qui suivent rendent le code plus lisible
 #define uu   z1
@@ -48,6 +48,7 @@ subroutine ez_llwfgdw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
 #define dir  z2
 
     if (grtyp == '!') then
+        allocate(x1(2 * li * lj), y1(2 * li * lj), lat(2 * li * lj))
         call ez_lamb_llwfgdw(uu, vv, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4, x1, y1, lat)
         return
     endif
