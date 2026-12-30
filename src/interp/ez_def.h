@@ -140,6 +140,8 @@ typedef struct {
     float *yin2yan_lat,*yin2yan_lon,*yan2yan_lat,*yan2yan_lon;
     float *yin2yin_x,*yin2yin_y,*yan2yin_x,*yan2yin_y;
     float *yin2yan_x,*yin2yan_y,*yan2yan_x,*yan2yan_y;
+    //! Rotation of the winds: cosines of all the points, then sines (see ez_rotate_winds)
+    float *rot, *yin2yin_rot, *yan2yin_rot, *yin2yan_rot, *yan2yan_rot;
     int32_t yincount_yin,yancount_yin,yincount_yan,yancount_yan;
     _gemgrid gemin, gemout;
     _ygrid ygrid;

@@ -233,6 +233,8 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
 
 int32_t c_ezuvint_orig(float *uuout, float *vvout, float *uuin, float *vvin);
 
+void ez_rotate_winds(int32_t gdin, int32_t gdout, float *uu, float *vv, float *lat, float *lon, int32_t npts, float **rotation);
+
 int32_t c_ezyywdint(float *uuout, float *vvout, float *uuin,  float *vvin, int32_t gdout,int32_t gdin);
 
 int32_t c_ezwdint_orig(float *uuout, float *vvout, float *uuin, float *vvin);

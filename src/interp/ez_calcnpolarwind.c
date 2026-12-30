@@ -76,6 +76,9 @@ int32_t ez_calcnpolarwind(
 
         f77name(cigaxg)(grref, &xlat1, &xlon1, &xlat2, &xlon2, &ig1in_ref, &ig2in_ref, &ig3in_ref, &ig4in_ref,1);
         f77name(ez_gfxyfll)(polar_lon_gem, polar_lat_gem, polar_lon, polar_lat, &ni, &xlat1, &xlon1, &xlat2, &xlon2);
+
+        free(polar_lat_gem);
+        free(polar_lon_gem);
     }
 
     grtypa[0] = 'A';

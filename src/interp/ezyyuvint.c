@@ -36,9 +36,6 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
   int32_t ni, nj;
   float *yin2yin_uuout,*yan2yin_uuout, *yin2yin_vvout,*yan2yin_vvout;
   float *yin2yan_uuout,*yan2yan_uuout, *yin2yan_vvout,*yan2yan_vvout;
-  float *yin2yin_spdout,*yan2yin_spdout, *yin2yin_wdout,*yan2yin_wdout;
-  float *yin2yan_spdout,*yan2yan_spdout, *yin2yan_wdout,*yan2yan_wdout;
-  float *spdout,*wdout;
 
   _Grille *lgdin, *lgdout;
  /*  need only access to either yin or Yang info for the lat and lon val */
@@ -162,21 +159,15 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
     {
     yincount_yin = lgdout->gset[idx_gdin].yincount_yin;
     yancount_yin = lgdout->gset[idx_gdin].yancount_yin;
-    spdout        = (float *) malloc(ni*nj*sizeof(float));
-    wdout         = (float *) malloc(ni*nj*sizeof(float));
     yin2yin_uuout = (float *) malloc(yincount_yin*sizeof(float));
     yin2yin_vvout = (float *) malloc(yincount_yin*sizeof(float));
-    yin2yin_spdout = (float *) malloc(yincount_yin*sizeof(float));
-    yin2yin_wdout = (float *) malloc(yincount_yin*sizeof(float));
     yan2yin_uuout = (float *) malloc(yancount_yin*sizeof(float));
     yan2yin_vvout = (float *) malloc(yancount_yin*sizeof(float));
-    yan2yin_spdout = (float *) malloc(yancount_yin*sizeof(float));
-    yan2yin_wdout = (float *) malloc(yancount_yin*sizeof(float));
 
     icode = c_gdxyvval(yin_gdin,yin2yin_uuout,yin2yin_vvout,uuin,vvin,lgdout->gset[idx_gdin].yin2yin_x,lgdout->gset[idx_gdin].yin2yin_y,lgdout->gset[idx_gdin].yincount_yin);
-    icode = c_gdwdfuv(yin_gdin,yin2yin_spdout,yin2yin_wdout,yin2yin_uuout,yin2yin_vvout,lgdout->gset[idx_gdin].yin2yin_lat,lgdout->gset[idx_gdin].yin2yin_lon,yincount_yin);
+    ez_rotate_winds(yin_gdin,yin_gdout,yin2yin_uuout,yin2yin_vvout,lgdout->gset[idx_gdin].yin2yin_lat,lgdout->gset[idx_gdin].yin2yin_lon,yincount_yin,&lgdout->gset[idx_gdin].yin2yin_rot);
     icode = c_gdxyvval(yan_gdin,yan2yin_uuout,yan2yin_vvout,&uuin[(lgdin->ni)*(lgdin->nj)],&vvin[(lgdin->ni)*(lgdin->nj)],lgdout->gset[idx_gdin].yan2yin_x,lgdout->gset[idx_gdin].yan2yin_y,yancount_yin);
-    icode = c_gdwdfuv(yan_gdin,yan2yin_spdout,yan2yin_wdout,yan2yin_uuout, yan2yin_vvout,lgdout->gset[idx_gdin].yan2yin_lat,lgdout->gset[idx_gdin].yan2yin_lon,yancount_yin);
+    ez_rotate_winds(yan_gdin,yin_gdout,yan2yin_uuout,yan2yin_vvout,lgdout->gset[idx_gdin].yan2yin_lat,lgdout->gset[idx_gdin].yan2yin_lon,yancount_yin,&lgdout->gset[idx_gdin].yan2yin_rot);
     yincount_yin=0;
     yancount_yin=0;
     for(j=0; j<nj; j++)
@@ -186,29 +177,22 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
         k=(j*ni)+i;
         if (lgdout->gset[idx_gdin].yin_maskout[k] == 1.0)
           {
-          spdout[k]=yan2yin_spdout[yancount_yin];
-          wdout[k]=yan2yin_wdout[yancount_yin];
+          uuout[k]=yan2yin_uuout[yancount_yin];
+          vvout[k]=yan2yin_vvout[yancount_yin];
           yancount_yin++;
           }
         else
           {
-          spdout[k]=yin2yin_spdout[yincount_yin];
-          wdout[k]=yin2yin_wdout[yincount_yin];
+          uuout[k]=yin2yin_uuout[yincount_yin];
+          vvout[k]=yin2yin_vvout[yincount_yin];
           yincount_yin++;
           }
         }
       }
-    icode = c_gduvfwd(gdout,uuout,vvout,spdout,wdout,lgdout->gset[idx_gdin].yinlat,lgdout->gset[idx_gdin].yinlon,ni*nj);
-    free(spdout);
-    free(wdout);
     free(yin2yin_uuout);
     free(yin2yin_vvout);
-    free(yin2yin_spdout);
-    free(yin2yin_wdout);
     free(yan2yin_uuout);
     free(yan2yin_vvout);
-    free(yan2yin_spdout);
-    free(yan2yin_wdout);
     }
 
 /* interp yinyang to yinyang*/
@@ -219,36 +203,26 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
     yancount_yin = lgdout->gset[idx_gdin].yancount_yin;
     yincount_yan = lgdout->gset[idx_gdin].yincount_yan;
     yancount_yan = lgdout->gset[idx_gdin].yancount_yan;
-    spdout = (float *) malloc(ni*nj*sizeof(float));
-    wdout = (float *) malloc(ni*nj*sizeof(float));
     yin2yin_uuout = (float *) malloc(yincount_yin*sizeof(float));
     yin2yin_vvout = (float *) malloc(yincount_yin*sizeof(float));
-    yin2yin_spdout = (float *) malloc(yincount_yin*sizeof(float));
-    yin2yin_wdout = (float *) malloc(yincount_yin*sizeof(float));
     yan2yin_uuout = (float *) malloc(yancount_yin*sizeof(float));
     yan2yin_vvout = (float *) malloc(yancount_yin*sizeof(float));
-    yan2yin_spdout = (float *) malloc(yancount_yin*sizeof(float));
-    yan2yin_wdout = (float *) malloc(yancount_yin*sizeof(float));
 
     yin2yan_uuout = (float *) malloc(yincount_yan*sizeof(float));
     yin2yan_vvout = (float *) malloc(yincount_yan*sizeof(float));
-    yin2yan_spdout = (float *) malloc(yincount_yan*sizeof(float));
-    yin2yan_wdout = (float *) malloc(yincount_yan*sizeof(float));
     yan2yan_uuout = (float *) malloc(yancount_yan*sizeof(float));
     yan2yan_vvout = (float *) malloc(yancount_yan*sizeof(float));
-    yan2yan_spdout = (float *) malloc(yancount_yan*sizeof(float));
-    yan2yan_wdout = (float *) malloc(yancount_yan*sizeof(float));
 
     icode = c_gdxyvval(yin_gdin,yin2yin_uuout,yin2yin_vvout,uuin,vvin,lgdout->gset[idx_gdin].yin2yin_x,lgdout->gset[idx_gdin].yin2yin_y,yincount_yin);
-    icode = c_gdwdfuv(yin_gdin,yin2yin_spdout,yin2yin_wdout,yin2yin_uuout,yin2yin_vvout,lgdout->gset[idx_gdin].yin2yin_lat,lgdout->gset[idx_gdin].yin2yin_lon,yincount_yin);
+    ez_rotate_winds(yin_gdin,yin_gdout,yin2yin_uuout,yin2yin_vvout,lgdout->gset[idx_gdin].yin2yin_lat,lgdout->gset[idx_gdin].yin2yin_lon,yincount_yin,&lgdout->gset[idx_gdin].yin2yin_rot);
     icode = c_gdxyvval(yan_gdin,yan2yin_uuout,yan2yin_vvout,&uuin[(lgdin->ni)*(lgdin->nj)],&vvin[(lgdin->ni)*(lgdin->nj)],lgdout->gset[idx_gdin].yan2yin_x,lgdout->gset[idx_gdin].yan2yin_y,yancount_yin);
-    icode = c_gdwdfuv(yan_gdin,yan2yin_spdout,yan2yin_wdout,yan2yin_uuout,yan2yin_vvout,lgdout->gset[idx_gdin].yan2yin_lat,lgdout->gset[idx_gdin].yan2yin_lon,yancount_yin);
+    ez_rotate_winds(yan_gdin,yin_gdout,yan2yin_uuout,yan2yin_vvout,lgdout->gset[idx_gdin].yan2yin_lat,lgdout->gset[idx_gdin].yan2yin_lon,yancount_yin,&lgdout->gset[idx_gdin].yan2yin_rot);
 
     icode = c_gdxyvval(yin_gdin,yin2yan_uuout,yin2yan_vvout,uuin,vvin,lgdout->gset[idx_gdin].yin2yan_x,lgdout->gset[idx_gdin].yin2yan_y,yincount_yan);
-    icode = c_gdwdfuv(yin_gdin,yin2yan_spdout,yin2yan_wdout,yin2yan_uuout,yin2yan_vvout,lgdout->gset[idx_gdin].yin2yan_lat,lgdout->gset[idx_gdin].yin2yan_lon,yincount_yan);
+    ez_rotate_winds(yin_gdin,yan_gdout,yin2yan_uuout,yin2yan_vvout,lgdout->gset[idx_gdin].yin2yan_lat,lgdout->gset[idx_gdin].yin2yan_lon,yincount_yan,&lgdout->gset[idx_gdin].yin2yan_rot);
 
     icode = c_gdxyvval(yan_gdin,yan2yan_uuout,yan2yan_vvout,&uuin[(lgdin->ni)*(lgdin->nj)],&vvin[(lgdin->ni)*(lgdin->nj)],lgdout->gset[idx_gdin].yan2yan_x,lgdout->gset[idx_gdin].yan2yan_y,yancount_yan);
-    icode = c_gdwdfuv(yan_gdin,yan2yan_spdout,yan2yan_wdout,yan2yan_uuout,yan2yan_vvout,lgdout->gset[idx_gdin].yan2yan_lat,lgdout->gset[idx_gdin].yan2yan_lon,yancount_yan);
+    ez_rotate_winds(yan_gdin,yan_gdout,yan2yan_uuout,yan2yan_vvout,lgdout->gset[idx_gdin].yan2yan_lat,lgdout->gset[idx_gdin].yan2yan_lon,yancount_yan,&lgdout->gset[idx_gdin].yan2yan_rot);
 
  /*Build output for YIN output grid */
     yincount_yin=0; yancount_yin=0;
@@ -259,19 +233,18 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
         k=(j*ni)+i;
         if (lgdout->gset[idx_gdin].yin_maskout[k] == 1.0)
           {
-          spdout[k]=yan2yin_spdout[yancount_yin];
-          wdout[k]=yan2yin_wdout[yancount_yin];
+          uuout[k]=yan2yin_uuout[yancount_yin];
+          vvout[k]=yan2yin_vvout[yancount_yin];
           yancount_yin++;
           }
         else
           {
-          spdout[k]=yin2yin_spdout[yincount_yin];
-          wdout[k]=yin2yin_wdout[yincount_yin];
+          uuout[k]=yin2yin_uuout[yincount_yin];
+          vvout[k]=yin2yin_vvout[yincount_yin];
           yincount_yin++;
           }
         }
       }
-    icode = c_gduvfwd(yin_gdout,uuout,vvout,spdout,wdout,lgdout->gset[idx_gdin].yinlat,lgdout->gset[idx_gdin].yinlon,ni*nj);
 
  /*Build output for YIN output grid */
     yincount_yan=0; yancount_yan=0;
@@ -282,37 +255,26 @@ int32_t c_ezyyuvint(float *uuout, float *vvout, float *uuin,  float *vvin, int32
         k=(j*ni)+i;
         if (lgdout->gset[idx_gdin].yan_maskout[k] == 1.0)
           {
-          spdout[k]=yan2yan_spdout[yancount_yan];
-          wdout[k]=yan2yan_wdout[yancount_yan];
+          uuout[ni*nj+k]=yan2yan_uuout[yancount_yan];
+          vvout[ni*nj+k]=yan2yan_vvout[yancount_yan];
           yancount_yan++;
           }
         else
           {
-          spdout[k]=yin2yan_spdout[yincount_yan];
-          wdout[k]=yin2yan_wdout[yincount_yan];
+          uuout[ni*nj+k]=yin2yan_uuout[yincount_yan];
+          vvout[ni*nj+k]=yin2yan_vvout[yincount_yan];
           yincount_yan++;
           }
         }
       }
-   icode = c_gduvfwd(yan_gdout,&uuout[ni*nj],&vvout[ni*nj],spdout,wdout,lgdout->gset[idx_gdin].yanlat,lgdout->gset[idx_gdin].yanlon,ni*nj);
-   free(wdout);
-   free(spdout);
    free(yin2yin_uuout);
    free(yin2yin_vvout);
-   free(yin2yin_spdout);
-   free(yin2yin_wdout);
    free(yan2yin_uuout);
    free(yan2yin_vvout);
-   free(yan2yin_spdout);
-   free(yan2yin_wdout);
    free(yin2yan_uuout);
    free(yin2yan_vvout);
-   free(yin2yan_spdout);
-   free(yin2yan_wdout);
    free(yan2yan_uuout);
    free(yan2yan_vvout);
-   free(yan2yan_spdout);
-   free(yan2yan_wdout);
    }
    return icode;
 }

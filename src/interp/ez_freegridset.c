@@ -41,6 +41,17 @@ int32_t c_ezfreegridset(int32_t gdid, int32_t index)
         Grille[gdrow][gdcol].gset[index].y  = NULL;
     }
 
+    free(Grille[gdrow][gdcol].gset[index].rot);
+    Grille[gdrow][gdcol].gset[index].rot = NULL;
+    free(Grille[gdrow][gdcol].gset[index].yin2yin_rot);
+    Grille[gdrow][gdcol].gset[index].yin2yin_rot = NULL;
+    free(Grille[gdrow][gdcol].gset[index].yan2yin_rot);
+    Grille[gdrow][gdcol].gset[index].yan2yin_rot = NULL;
+    free(Grille[gdrow][gdcol].gset[index].yin2yan_rot);
+    Grille[gdrow][gdcol].gset[index].yin2yan_rot = NULL;
+    free(Grille[gdrow][gdcol].gset[index].yan2yan_rot);
+    Grille[gdrow][gdcol].gset[index].yan2yan_rot = NULL;
+
     if (Grille[gdrow][gdcol].gset[index].gemin.lat_rot) {
         free(Grille[gdrow][gdcol].gset[index].gemin.lat_rot);
         free(Grille[gdrow][gdcol].gset[index].gemin.lon_rot);

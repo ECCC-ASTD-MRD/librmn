@@ -172,6 +172,9 @@ int c_ezsint_mask(int *mask_out, int *mask_in) {
     }
 
     c_ezdefset(gdout, gdin);
+    /* The positions may not have been computed yet if nothing was interpolated with these grids */
+    ez_calclatlon(gdout);
+    ez_calcxy(gdin, gdout);
     int idx_gdin = c_find_gdin(gdin, gdout);
 
     char grtyp_in[2];
@@ -211,6 +214,9 @@ int c_ezget_mask_zones(int *mask_out, int *mask_in) {
     }
 
     c_ezdefset(gdout, gdin);
+    /* The positions may not have been computed yet if nothing was interpolated with these grids */
+    ez_calclatlon(gdout);
+    ez_calcxy(gdin, gdout);
     int idx_gdin = c_find_gdin(gdin, gdout);
     char grtyp_in[2], grtyp_out[2];
     int ni_gdin, nj_gdin, ig1_gdin, ig2_gdin, ig3_gdin, ig4_gdin;

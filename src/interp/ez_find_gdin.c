@@ -19,7 +19,7 @@ int c_find_gdin(int gdin, int gdout) {
         return idx_gdin;
     }
 
-    idx_gdin = gdin % primes[cur_log_chunk];
+    idx_gdin = gdin % primes[Grille[gdrow_out][gdcol_out].log_chunk_gdin];
     if (gset[idx_gdin].gdin == gdin) {
         return idx_gdin;
     }
